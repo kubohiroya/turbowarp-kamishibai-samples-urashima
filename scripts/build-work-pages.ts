@@ -25,6 +25,10 @@ assert(new URL(publish.publicUrl).pathname.endsWith(`/${publish.edition}/stories
 const pages = path.join(projectRoot, 'dist/pages');
 const edition = path.join(pages, publish.edition);
 const story = path.join(edition, 'stories', publish.story);
+const details = (await readFile(path.join(site, 'details.html'), 'utf8'))
+  .replaceAll('{{edition}}', publish.edition)
+  .replaceAll('{{storyPath}}', `${publish.edition}/stories/${publish.story}/`)
+  .replaceAll('{{encodedWorkUrl}}', encodeURIComponent(publish.publicUrl));
 await rm(pages, {recursive: true, force: true});
 await copyUrashimaPublication(story);
 for (const version of ['3', '4']) {
@@ -40,15 +44,16 @@ await Promise.all([
   copyFile(path.join(site, 'publication.json'), path.join(edition, 'publication.json')),
   copyFile(path.join(projectRoot, 'LICENSE'), path.join(edition, 'LICENSE')),
   writeFile(path.join(pages, '.nojekyll'), ''),
-  writeFile(path.join(pages, 'index.html'),
-    `<!doctype html><html lang="ja"><meta charset="utf-8"><title>${publish.title}</title><h1>${publish.title}</h1><p><a href="${publish.edition}/stories/${publish.story}/">作品を開く</a></p></html>\n`),
+  writeFile(path.join(pages, 'index.html'), details),
 ]);
 
 const storyHtml = await readFile(path.join(story, 'index.html'), 'utf8');
-for (const match of storyHtml.matchAll(/(?:href|src)="([a-z0-9./-]+)"/giu)) {
-  const relative = match[1]!;
-  const target = path.join(story, relative.endsWith('/') ? relative + 'index.html' : relative);
-  assert((await stat(target)).isFile(), `Missing public file ${relative}`);
+for (const [html, directory] of [[storyHtml, story], [details, pages]] as const) {
+  for (const match of html.matchAll(/(?:href|src|srcset)="([a-z0-9./-]+)"/giu)) {
+    const relative = match[1]!;
+    const target = path.join(directory, relative.endsWith('/') ? relative + 'index.html' : relative);
+    assert((await stat(target)).isFile(), `Missing public file ${relative}`);
+  }
 }
 
 await retainPreviousPages(projectRoot, pages);

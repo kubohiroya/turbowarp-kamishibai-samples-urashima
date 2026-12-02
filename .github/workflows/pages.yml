@@ -1,0 +1,61 @@
+name: Verify and publish work
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: work-pages-${{ github.ref }}-${{ github.event.pull_request.number || 'publish' }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    env:
+      TZ: Asia/Tokyo
+      TURBOWARP_KAMISHIBAI_APP_ROOT: ${{ github.workspace }}/.tmp/app
+      TURBOWARP_KAMISHIBAI_BLOCK_AUTHORING_ROOT: ${{ github.workspace }}/.tmp/app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - id: pin
+        run: printf 'commit=%s\n' "$(node -p "require('./app-release.json').commit")" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          repository: kubohiroya/turbowarp-kamishibai-app
+          ref: ${{ steps.pin.outputs.commit }}
+          path: .tmp/app
+      - uses: pnpm/action-setup@v6
+      - run: pnpm install --frozen-lockfile
+      - working-directory: .tmp/app
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build:lib
+      - run: pnpm run fetch:inputs
+      - run: pnpm build
+      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/pages
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy work to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

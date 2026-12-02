@@ -1,0 +1,39 @@
+{
+  "name": "turbowarp-kamishibai-samples-urashima-publication",
+  "version": "1.5.0",
+  "private": true,
+  "type": "module",
+  "description": "TurboWarp紙芝居「浦島太郎」の生成と作品別 GitHub Pages",
+  "homepage": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/",
+  "author": {
+    "name": "Hiroya Kubo",
+    "email": "hiroya@cuc.ac.jp",
+    "url": "https://github.com/kubohiroya"
+  },
+  "license": "MPL-2.0",
+  "packageManager": "pnpm@11.28.8",
+  "scripts": {
+    "build": "node scripts/build-work-pages.ts",
+    "fetch:inputs": "node scripts/sb3-assets.ts fetch"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@kubohiroya/turbowarp-kamishibai-app": "3.2.5",
+    "fflate": "0.8.3"
+  },
+  "devDependencies": {
+    "@kubohiroya/turbowarp-kamishibai-site-navigation": "^0.4.0",
+    "@kubohiroya/sb3-toolchain": "^0.28.0",
+    "@kubohiroya/turbowarp-sb3-save-format": "0.4.0",
+    "@turbowarp/packager": "3.13.0",
+    "@types/node": "26.6.11",
+    "playwright": "1.65.1",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "vite": "8.4.0",
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
+  }
+}

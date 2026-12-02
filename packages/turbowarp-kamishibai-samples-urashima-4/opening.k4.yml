@@ -7,25 +7,17 @@ scenes:
     - transition:
         effect: fadeUp
         seconds: 1
-    - Narration.show:
-        skin: TextPlaceholder
-        x: 0
-        y: 0
-        scale: 100
-    - Narration.setText:
+    - narration:
         text: むかし
-        style: narration
-    - wait: 2
-    - Narration.setText:
+        styles: [OpeningNarration]
+        seconds: 2
+    - narration:
         text: むかし　むかし、
-        style: narration
-    - wait: 2
-    - Narration.setText:
+        styles: [OpeningNarration]
+        seconds: 2
+    - narration:
         text: |-
           むかし　むかし、
           あるところに...
-        style: narration
-    - wait: 2
-    - Narration.setText:
-        text: ""
-        style: narration
+        styles: [OpeningNarration]
+        seconds: 2

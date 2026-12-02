@@ -228,6 +228,10 @@ cover:
   backdrop: Beach1
   bgm: Ocean Wave
 bubbleStyles:
+  OpeningNarration:
+    placement: CENTER
+    visualStyle: NO_BUBBLE
+    textStyle: narration
   Dialogue:
     textStyle: default
     visualStyle: NORMAL

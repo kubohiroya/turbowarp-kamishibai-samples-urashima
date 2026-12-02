@@ -15,7 +15,7 @@ interface PreviousEdition {
 export async function retainPreviousPages(root: string, pages: string): Promise<void> {
   const history = JSON.parse(await readFile(path.join(root, 'site/previous-pages.json'), 'utf8')) as PreviousEdition[];
   for (const {repository, ref, commit, edition} of history) {
-    assert.match(edition, /^editions\/samples-[a-f0-9]{7}$/u);
+    assert.match(edition, /^editions\/(?:samples-[a-f0-9]{7}|app-4\.0\.\d+-[a-f0-9]{7})$/u);
     assert.equal(ref, `legacy/pages-${path.basename(edition)}`);
     assert.match(commit, /^[a-f0-9]{40}$/u);
     assert.match(repository, /^https:\/\/github\.com\/kubohiroya\/turbowarp-kamishibai-samples-[a-z-]+\.git$/u);

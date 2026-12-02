@@ -3,7 +3,7 @@ import {copyFile, mkdir, readFile, rm, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
 import {retainPreviousPages} from './retain-pages.ts';
-import {projectRoot} from './app-dependency.ts';
+import {projectRoot, readAppRelease} from './app-dependency.ts';
 
 import {cp} from 'node:fs/promises';
 import {execFile} from 'node:child_process';
@@ -27,9 +27,14 @@ const publish = JSON.parse(await readFile(path.join(site, 'publication.json'), '
   edition: string;
   publicUrl: string;
   samplesSourceCommit: string;
+  workSourceCommit: string;
 };
 assert.match(publish.samplesSourceCommit, /^[a-f0-9]{40}$/u);
-assert.equal(publish.edition, `editions/samples-${publish.samplesSourceCommit.slice(0, 7)}`);
+assert.match(publish.workSourceCommit, /^[a-f0-9]{40}$/u);
+assert.equal(
+  publish.edition,
+  'editions/app-' + (await readAppRelease()).version + '-' + publish.workSourceCommit.slice(0, 7),
+);
 assert(new URL(publish.publicUrl).pathname.endsWith(`/${publish.edition}/stories/${publish.story}/`));
 
 const pages = path.join(projectRoot, 'dist/pages');

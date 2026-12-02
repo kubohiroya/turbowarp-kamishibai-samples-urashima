@@ -85,8 +85,8 @@ export async function readSb3Manifest(root = projectRoot): Promise<Sb3Manifest> 
     assert.match(file.sha256, /^[a-f0-9]{64}$/u);
     assert.match(
       file.url,
-      new RegExp(`^https://github\\.com/${repository}/releases/download/sb3-[0-9]{8}-[a-f0-9]{8}/[^/]+\\.sb3$`, 'u'),
-      `${file.path}: must point at an sb3-* release of this repository.`,
+      new RegExp(`^https://github\\.com/(?:${repository}|kubohiroya/turbowarp-kamishibai-samples-urashima)/releases/download/sb3-[0-9]{8}-[a-f0-9]{8}/[^/]+\\.sb3$`, 'u'),
+      `${file.path}: must point at an sb3-* release of this work or the Samples repository.`,
     );
     if (file.runtime !== undefined) {
       assert(typeof file.runtime.repository === 'string', `${file.path}: runtime.repository`);

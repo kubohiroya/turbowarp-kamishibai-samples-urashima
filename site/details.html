@@ -296,21 +296,21 @@
     <summary>生成情報</summary>
 <h3>ファイルサイズ</h3>
       <ul class="artifact-sizes" aria-label="DSL 3.2成果物のファイルサイズ">
-        <li>Web版ファイル: <data value="15824094">15.8 MB（15,824,094 bytes）</data></li>
-        <li>台本ファイル: <data value="8729">8.7 KB（8,729 bytes）</data></li>
-        <li>作品ファイル（SB3）: <data value="9812362">9.8 MB（9,812,362 bytes）</data></li>
-        <li>作品ファイル（SB3・編集用）: <data value="9809915">9.8 MB（9,809,915 bytes）</data></li>
+        <li>Web版ファイル: <data value="{{legacyWeb.bytes}}">{{legacyWeb.size}}</data></li>
+        <li>台本ファイル: <data value="{{legacyScript.bytes}}">{{legacyScript.size}}</data></li>
+        <li>作品ファイル（SB3）: <data value="{{legacyPlayer.bytes}}">{{legacyPlayer.size}}</data></li>
+        <li>作品ファイル（SB3・編集用）: <data value="{{legacyEditor.bytes}}">{{legacyEditor.size}}</data></li>
       </ul>      <ul class="artifact-sizes" aria-label="DSL 4.0成果物のファイルサイズ">
-        <li>Web版ファイル: <data value="19918785">19.9 MB（19,918,785 bytes）</data></li>
-        <li>台本ファイル（YAML）: <data value="7569">7.6 KB（7,569 bytes）</data></li>
-        <li>作品ファイル（SB3）: <data value="11078724">11.1 MB（11,078,724 bytes）</data></li>
+        <li>Web版ファイル: <data value="{{dsl4Web.bytes}}">{{dsl4Web.size}}</data></li>
+        <li>台本ファイル（YAML）: <data value="{{dsl4Script.bytes}}">{{dsl4Script.size}}</data></li>
+        <li>作品ファイル（SB3）: <data value="{{dsl4Player.bytes}}">{{dsl4Player.size}}</data></li>
       </ul>
     <p><a href="{{storyPath}}manifest.json">生成記録</a></p>
-    <p>作品ファイル（SB3）SHA-256: <code>58b84cbcf3a5e82bcfadaa1887b0b5ee7c327b94e6a95bc8b35b7971387c7260</code></p>
-    <p>作品ファイル（SB3・編集用）SHA-256: <code>e11021c1ca20697328a40f6854f6c40ea60f301001153017f74ad522474e41e5</code></p>
-    <p>DSL 4.0 作品ファイル（SB3）SHA-256: <code>181e3d9f1f0add6c6702e764057d45826caea06bfa6c5994df7b035ca63bbbd8</code></p>
-  <p>DSL 4.0 Web版 SHA-256: <code>7bb8fd6d5b448780dbe7b59c9fee492ed06c0bf5e17039b18a8bda193add92df</code></p>
-  <p>Web版 SHA-256: <code>b04f3de08ef5934b79c240190fcc7c28ff956888b8cb168d176a76de2d0ba7b4</code></p>
+    <p>作品ファイル（SB3）SHA-256: <code>{{legacyPlayer.sha256}}</code></p>
+    <p>作品ファイル（SB3・編集用）SHA-256: <code>{{legacyEditor.sha256}}</code></p>
+    <p>DSL 4.0 作品ファイル（SB3）SHA-256: <code>{{dsl4Player.sha256}}</code></p>
+  <p>DSL 4.0 Web版 SHA-256: <code>{{dsl4Web.sha256}}</code></p>
+  <p>Web版 SHA-256: <code>{{legacyWeb.sha256}}</code></p>
 
     <h3>成果物プロファイル</h3>
     <ul>

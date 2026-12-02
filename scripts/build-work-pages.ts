@@ -10,6 +10,16 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {copyUrashimaPublication} from './urashima-packages.ts';
 
+type ArtifactRecord = {size: number; sha256: string};
+
+function artifactSize(bytes: number): string {
+  const exact = bytes.toLocaleString('ja-JP');
+  if (bytes < 1000) return `${exact} bytes`;
+  const [divisor, unit] = bytes >= 1_000_000 ? [1_000_000, 'MB'] as const : [1000, 'KB'] as const;
+  const formatted = (bytes / divisor).toLocaleString('ja-JP', {maximumFractionDigits: 1});
+  return `${formatted} ${unit}（${exact} bytes）`;
+}
+
 const site = path.join(projectRoot, 'site');
 const publish = JSON.parse(await readFile(path.join(site, 'publication.json'), 'utf8')) as {
   title: string;
@@ -25,17 +35,44 @@ assert(new URL(publish.publicUrl).pathname.endsWith(`/${publish.edition}/stories
 const pages = path.join(projectRoot, 'dist/pages');
 const edition = path.join(pages, publish.edition);
 const story = path.join(edition, 'stories', publish.story);
-const details = (await readFile(path.join(site, 'details.html'), 'utf8'))
+const manifestPath = path.join(site, 'manifest.json');
+const manifest = JSON.parse(await readFile(manifestPath, 'utf8')) as {
+  script: ArtifactRecord;
+  source: {dsl4Script: ArtifactRecord};
+  profiles: {player: {sb3: ArtifactRecord}; editor: {sb3: ArtifactRecord}};
+  dsl4Offline: ArtifactRecord;
+  web: {output: ArtifactRecord};
+  dsl4Web: {output: ArtifactRecord};
+};
+const detailsTemplate = (await readFile(path.join(site, 'details.html'), 'utf8'))
   .replaceAll('{{edition}}', publish.edition)
   .replaceAll('{{storyPath}}', `${publish.edition}/stories/${publish.story}/`)
   .replaceAll('{{encodedWorkUrl}}', encodeURIComponent(publish.publicUrl));
+const artifacts = {
+  legacyWeb: manifest.web.output,
+  legacyScript: manifest.script,
+  legacyPlayer: manifest.profiles.player.sb3,
+  legacyEditor: manifest.profiles.editor.sb3,
+  dsl4Web: manifest.dsl4Web.output,
+  dsl4Script: manifest.source.dsl4Script,
+  dsl4Player: manifest.dsl4Offline,
+};
+let details = detailsTemplate;
+for (const [id, record] of Object.entries(artifacts)) {
+  assert(Number.isSafeInteger(record.size) && record.size >= 0, id);
+  assert.match(record.sha256, /^[a-f0-9]{64}$/u, id);
+  details = details.replaceAll(`{{${id}.bytes}}`, String(record.size))
+    .replaceAll(`{{${id}.size}}`, artifactSize(record.size))
+    .replaceAll(`{{${id}.sha256}}`, record.sha256);
+}
+assert(!details.includes('{{'), 'Unresolved work detail placeholder.');
 await rm(pages, {recursive: true, force: true});
 await copyUrashimaPublication(story);
 for (const version of ['3', '4']) {
   await promisify(execFile)(process.execPath, ['scripts/build-urashima-workspace.ts', version], {cwd: projectRoot});
   await cp(path.join(projectRoot, '.tmp/work-packages', `urashima-${version}`), story, {recursive: true});
 }
-await copyFile(path.join(site, 'manifest.json'), path.join(story, 'manifest.json'));
+await copyFile(manifestPath, path.join(story, 'manifest.json'));
 
 await Promise.all([
   copyFile(path.join(site, 'story.html'), path.join(story, 'index.html')),

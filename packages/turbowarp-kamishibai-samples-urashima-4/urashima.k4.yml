@@ -1,4 +1,6 @@
 kamishibai: "4.0"
+titleScreen:
+  title: 浦島太郎
 controls:
   keymaps:
     production:

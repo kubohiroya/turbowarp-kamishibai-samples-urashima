@@ -15,3 +15,6 @@ scenes:
     - transition:
         effect: fadeOut
         seconds: 1
+
+  return-to-title:
+    - broadcastMessageAndWait: kamishibaiReturnToTitle

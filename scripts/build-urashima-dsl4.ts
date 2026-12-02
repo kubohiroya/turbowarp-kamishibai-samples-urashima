@@ -1,3 +1,4 @@
+import {installReturnToTitle} from './install-return-to-title.ts';
 import {urashima4Directory, urashimaReleaseDirectory} from './urashima-packages.ts';
 import {composeDsl4Source, simplifyPublishedDsl4Blocks} from './simplify-published-dsl4-blocks.ts';
 import assert from 'node:assert/strict';
@@ -269,7 +270,7 @@ export async function buildUrashimaDsl4({
     });
     const actorBasePath = path.join(temporaryDirectory, 'actor-base.sb3');
     const builtPath = path.join(temporaryDirectory, 'runtime-built.sb3');
-    await writeFile(actorBasePath, baseWithActors.archive);
+    await writeFile(actorBasePath, installReturnToTitle(baseWithActors.archive));
 
     const builderCli = path.join(kamishibaiRoot, 'bin/turbowarp-kamishibai.mjs');
     const limits = config.limits as Dsl4Limits;

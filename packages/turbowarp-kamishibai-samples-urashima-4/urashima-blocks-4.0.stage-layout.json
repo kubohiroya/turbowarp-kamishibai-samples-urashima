@@ -4,50 +4,54 @@
   "scripts": {
     "dsl4SourceHat": {
       "x": 629,
-      "y": 64
+      "y": 248
     },
     "dsl4SourceHat1": {
       "x": 629,
-      "y": 1592
+      "y": 4688
     },
     "dsl4SourceHat10": {
-      "x": 3789,
-      "y": 1232
+      "x": 3774,
+      "y": 2376
     },
     "dsl4SourceHat2": {
-      "x": 629,
-      "y": 2424
+      "x": 1668,
+      "y": 64
     },
     "dsl4SourceHat3": {
-      "x": 1682,
-      "y": 64
+      "x": 1668,
+      "y": 2776
     },
     "dsl4SourceHat4": {
-      "x": 1682,
-      "y": 1376
+      "x": 1668,
+      "y": 4088
     },
     "dsl4SourceHat5": {
-      "x": 1682,
-      "y": 3136
+      "x": 2721,
+      "y": 64
     },
     "dsl4SourceHat6": {
-      "x": 2736,
-      "y": 64
+      "x": 2721,
+      "y": 1544
     },
     "dsl4SourceHat7": {
-      "x": 2736,
-      "y": 1176
+      "x": 2721,
+      "y": 2656
     },
     "dsl4SourceHat8": {
-      "x": 2736,
-      "y": 1984
+      "x": 3774,
+      "y": 64
     },
     "dsl4SourceHat9": {
-      "x": 3789,
-      "y": 64
+      "x": 3774,
+      "y": 1208
     },
     "embedded-yaml-root": {
       "x": 48,
+      "y": 64
+    },
+    "kamishibaiReturnToTitleHat": {
+      "x": 629,
       "y": 64
     },
     "titleFlag": {

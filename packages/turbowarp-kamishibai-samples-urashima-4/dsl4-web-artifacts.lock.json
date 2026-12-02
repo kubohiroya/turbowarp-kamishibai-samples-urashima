@@ -4,14 +4,14 @@
   "input": {
     "profile": "dsl4-offline",
     "path": "urashima-4.0.sb3",
-    "size": 11082028,
-    "sha256": "2d6d289e00b037cc65c096487ed00cd9066fdd2e0af8b654fb942aa787e5a5bc"
+    "size": 11082400,
+    "sha256": "65633d94603b01233ce39aecc421918fd3dfa3038df6047f9c78c72ada0ef427"
   },
   "output": {
     "path": "web-4.0/index.html",
     "contentType": "text/html",
-    "size": 19931855,
-    "sha256": "3b8403366cdc00907666c09f1efc45807c0217b9f2b167e56ec79b1ce7dbbf70"
+    "size": 19932315,
+    "sha256": "efba939998988d27092d5571150e92084a209de46534612763ad4e8fc017dc63"
   },
   "packager": {
     "package": "@turbowarp/packager",

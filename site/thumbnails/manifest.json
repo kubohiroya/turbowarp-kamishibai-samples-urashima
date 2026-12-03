@@ -1,0 +1,161 @@
+{
+  "formatVersion": 1,
+  "capturedAt": "2026-12-03",
+  "captureUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/app-4.0.76-579c339/stories/urashima/web-4.0/",
+  "captureProjectUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/app-4.0.76-579c339/stories/urashima/urashima-blocks-4.0.sb3",
+  "sourceCommit": "524bc5ca648f091f13edf6aa660688fe6a0c83f3",
+  "method": "公開版の舞台を使用。台詞・カメラ・認識UIを停止し、台本に基づく撮影用の静止配置を一時適用。作品のSB3は変更しない。",
+  "frames": [
+    {
+      "stage": "Beach1",
+      "actors": [
+        {
+          "name": "Urashima",
+          "skin": "Urashima-help-1",
+          "x": 40,
+          "y": -77,
+          "scale": 45
+        },
+        {
+          "name": "Turtle",
+          "skin": "Turtle",
+          "x": -190,
+          "y": -110,
+          "scale": 35
+        }
+      ]
+    },
+    {
+      "stage": "Ocean",
+      "actors": [
+        {
+          "name": "Urashima",
+          "skin": "Urashima-ride-1",
+          "x": 20,
+          "y": 5,
+          "scale": 40
+        }
+      ]
+    },
+    {
+      "stage": "Dragon Castle",
+      "actors": [
+        {
+          "name": "Urashima",
+          "skin": "Urashima-walk-1",
+          "x": 172,
+          "y": -57,
+          "scale": 45
+        },
+        {
+          "name": "Princess",
+          "skin": "Princess",
+          "x": -130,
+          "y": -27,
+          "scale": 70
+        }
+      ]
+    },
+    {
+      "stage": "Dragon Castle",
+      "actors": [
+        {
+          "name": "Princess",
+          "skin": "Princess",
+          "x": -130,
+          "y": -27,
+          "scale": 70
+        },
+        {
+          "name": "Urashima",
+          "skin": "Urashima-box-1",
+          "x": 55,
+          "y": -77,
+          "scale": 45
+        }
+      ]
+    }
+  ],
+  "encoding": {
+    "webp": "960x720, quality 85",
+    "gif": "480x360, 1600ms/frame, 64 colors, no dithering, loop"
+  },
+  "sourceFiles": {
+    "app-release.json": "d9f83f022f018f4937c3cb3cb3da44196b616c7b8eace514fc93e2c38f97372f",
+    "packages/turbowarp-kamishibai-samples-urashima-3/artifacts.lock.json": "18148d5978378e4a2a233fc7e2d4caeead75fda962b272acff9a40dd7bdbb2b9",
+    "packages/turbowarp-kamishibai-samples-urashima-3/assets/images/04b206e9ecf2c990d9f440612578406c.png": "fc29da869e0f61649002eba831295ce2f5d58a9184f2a7045ab86f8ae3ec83e0",
+    "packages/turbowarp-kamishibai-samples-urashima-3/assets/images/0ebda7a9a60220820caad99718852f63.png": "098cae109cfa0d5558dd9c113b57d22e456cf7f6337400327dc9fa117695ac3c",
+    "packages/turbowarp-kamishibai-samples-urashima-3/assets/images/2f2c5e8a10a5e8ea162340c44d8c64cc.png": "a73266d1025547d4376cf52aeb60417bdd3bfd6403c3a66ff57ac1eb4b9b17f9",
+    "packages/turbowarp-kamishibai-samples-urashima-3/assets/images/34dc7c981812db18f26fae2d7c4a3032.png": "7972c734cc8ea4ad311f27ac791db40b39b1e6f52fabc1aeac559649af5142bc",
+    "packages/turbowarp-kamishibai-samples-urashima-3/assets/images/3ee01b9e5d5cfa4c7a0962a787952539.png": "f1fc1cc85ae6906be7ca012608271447e72c6f93261e3923680b95e2978688fc",
+    "packages/turbowarp-kamishibai-samples-urashima-3/assets/images/47a3f4dc8ef6daef91623e54ee109cd9.png": "728ac621230d821f2183815c89c391a8eb6a7c24ad250502ff5080e7b0c1f114",
+    "packages/turbowarp-kamishibai-samples-urashima-3/assets/images/55e6e813b850dcdaa5048d1adf23445b.png": "ba2bb29fd7bb878ba8263a2efaf8fcf135fb82e88291856ffe71b82c1f192c63",
+    "packages/turbowarp-kamishibai-samples-urashima-3/assets/images/5addf20c0b4eaaffaf25b43f89aacbe6.png": "25e456aa5cd6e9113957823ccee38860a599b3d74f226fde90f22b0e00abd8c0",
+    "packages/turbowarp-kamishibai-samples-urashima-3/assets/images/5ce0a5f82c1a73d33c37ed75283799d9.png": "7b535a0150195b626f333adfe8d24f86241d8cea219a944709f1da0e9544859f",
+    "packages/turbowarp-kamishibai-samples-urashima-3/assets/images/5d3b41e97d0e31d26ab923deafe6664d.png": "34c0369665944b8f1682ac20eac7af5af6f02b1c5c1b510b5fa0fe5cf44fc86f",
+    "packages/turbowarp-kamishibai-samples-urashima-3/assets/images/6e5100ae8618327d33dd25283b9538f5.png": "45e616158d384f96c6412d2d562e043648c2708f718590a81e7639d70911b4b7",
+    "packages/turbowarp-kamishibai-samples-urashima-3/assets/images/93393d4256c7651095f509e7beede6f7.png": "7227b4957a3bc3a67648fcfde4f390b1a9524c0d461bccdbfced0c7868d3e4c0",
+    "packages/turbowarp-kamishibai-samples-urashima-3/assets/images/93498a96129dbd581f52776ab23a0a46.png": "32cdf83c7f1040828e3d44df10ddc84b6cad4ea67ade28772862c21b91f56311",
+    "packages/turbowarp-kamishibai-samples-urashima-3/assets/images/9a8cf053f6169ea9b530a852ab62c5a0.png": "617bdabd94e214551ce06b32acc67e5fb3eeb77b84e1c56b9a445f79e79f2919",
+    "packages/turbowarp-kamishibai-samples-urashima-3/assets/images/a3989cb8ade50e902eca361fb039eb9e.png": "224f2cf4d6a384bb6f48a3e0725536a2d329adc6c50d1c3573dc9555fbe6117c",
+    "packages/turbowarp-kamishibai-samples-urashima-3/assets/images/b556a0d2cffad420a17b8ebecfae6548.png": "5a0453a5fa35ce55ad7ba06122e983432d8c796af6fb88860a76e46ef90d3cfa",
+    "packages/turbowarp-kamishibai-samples-urashima-3/assets/images/cb0680dde39f37183cf6a036c1ba9d84.png": "5107c938d825f45d04a37943ae49b3767e6d26e80efc054eb1fe9423dde3ca29",
+    "packages/turbowarp-kamishibai-samples-urashima-3/assets/images/ce4422b05e0ecb3983a54bb7f6cff375.png": "10c13758106a7644d23d582b964077f8fa13701197c4035bd15a1ce756a0ae14",
+    "packages/turbowarp-kamishibai-samples-urashima-3/assets/images/d2823262fff990e461b9949e365d69e7.png": "e6336bf7dbc733f116d93af5cafd0818f4aa30d9bb7c8ee967779f1d8c940389",
+    "packages/turbowarp-kamishibai-samples-urashima-3/assets/images/eb776c9010f3e8cb37c996ed28ced040.png": "d16403cbed2b8d931dd7ad4cf2328cfdc0ad52e7ae888824ba7dd4d128438fe9",
+    "packages/turbowarp-kamishibai-samples-urashima-3/assets/images/ecb9fee0c3fd0360315be4d364b7172a.png": "af282da46052d1c636c833e7e76c58f8db98faa0b2faa1db8e759d62a8426118",
+    "packages/turbowarp-kamishibai-samples-urashima-3/assets/images/f17a928d2b84a862897355d764b27ea7.png": "daee38b7bc3dc3ba24d336cd33b44443200e154f1546fd3332bd01871f5759b5",
+    "packages/turbowarp-kamishibai-samples-urashima-3/assets/images/f937d1f9c7834e9523c54d4eb501eb34.png": "6c7287266f1bc13b681e8c9d584499c3d90cacb3c246658a127f6ca539ecee2b",
+    "packages/turbowarp-kamishibai-samples-urashima-3/assets/images/ffacdc18383a2965ed75755fd74ace0e.png": "fb97ee812f53d0859af6bdd0a0989c047f8e00651b84f87ad895ff8c7939d3de",
+    "packages/turbowarp-kamishibai-samples-urashima-4/assets/dialogue/next-a.svg": "7cbeacd1a0ed3fd9d95e46afd1a7fb7fa47ebadd02095ecdcfd13b9b86bd4f4a",
+    "packages/turbowarp-kamishibai-samples-urashima-4/assets/dialogue/next-b.svg": "826b0cf1aa3d07eac2aed52f9a1f748c5471a2b2554b3a94f8dbf3f94346178b",
+    "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/04b206e9ecf2c990d9f440612578406c.png": "fc29da869e0f61649002eba831295ce2f5d58a9184f2a7045ab86f8ae3ec83e0",
+    "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/0ebda7a9a60220820caad99718852f63.png": "098cae109cfa0d5558dd9c113b57d22e456cf7f6337400327dc9fa117695ac3c",
+    "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/2f2c5e8a10a5e8ea162340c44d8c64cc.png": "a73266d1025547d4376cf52aeb60417bdd3bfd6403c3a66ff57ac1eb4b9b17f9",
+    "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/34dc7c981812db18f26fae2d7c4a3032.png": "7972c734cc8ea4ad311f27ac791db40b39b1e6f52fabc1aeac559649af5142bc",
+    "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/3ee01b9e5d5cfa4c7a0962a787952539.png": "f1fc1cc85ae6906be7ca012608271447e72c6f93261e3923680b95e2978688fc",
+    "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/47282ff0f7047c6fab9c94b531abf721.png": "e241528275a253d03ea42be0ee1abfef28e508f82ceb29e4e485947c244b6b61",
+    "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/47a3f4dc8ef6daef91623e54ee109cd9.png": "728ac621230d821f2183815c89c391a8eb6a7c24ad250502ff5080e7b0c1f114",
+    "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/55e6e813b850dcdaa5048d1adf23445b.png": "ba2bb29fd7bb878ba8263a2efaf8fcf135fb82e88291856ffe71b82c1f192c63",
+    "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/5addf20c0b4eaaffaf25b43f89aacbe6.png": "25e456aa5cd6e9113957823ccee38860a599b3d74f226fde90f22b0e00abd8c0",
+    "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/5ce0a5f82c1a73d33c37ed75283799d9.png": "7b535a0150195b626f333adfe8d24f86241d8cea219a944709f1da0e9544859f",
+    "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/5d3b41e97d0e31d26ab923deafe6664d.png": "34c0369665944b8f1682ac20eac7af5af6f02b1c5c1b510b5fa0fe5cf44fc86f",
+    "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/6e5100ae8618327d33dd25283b9538f5.png": "45e616158d384f96c6412d2d562e043648c2708f718590a81e7639d70911b4b7",
+    "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/93393d4256c7651095f509e7beede6f7.png": "7227b4957a3bc3a67648fcfde4f390b1a9524c0d461bccdbfced0c7868d3e4c0",
+    "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/93498a96129dbd581f52776ab23a0a46.png": "32cdf83c7f1040828e3d44df10ddc84b6cad4ea67ade28772862c21b91f56311",
+    "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/9a8cf053f6169ea9b530a852ab62c5a0.png": "617bdabd94e214551ce06b32acc67e5fb3eeb77b84e1c56b9a445f79e79f2919",
+    "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/a3989cb8ade50e902eca361fb039eb9e.png": "224f2cf4d6a384bb6f48a3e0725536a2d329adc6c50d1c3573dc9555fbe6117c",
+    "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/b556a0d2cffad420a17b8ebecfae6548.png": "5a0453a5fa35ce55ad7ba06122e983432d8c796af6fb88860a76e46ef90d3cfa",
+    "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/b6c18d2f3df8b5d12e2b6a529109fec2.svg": "d39fb34d8ce63322d9fb0a0151e525cf4ac6e7a45c05e016d738fbdece38ba71",
+    "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/cb0680dde39f37183cf6a036c1ba9d84.png": "5107c938d825f45d04a37943ae49b3767e6d26e80efc054eb1fe9423dde3ca29",
+    "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/ce4422b05e0ecb3983a54bb7f6cff375.png": "10c13758106a7644d23d582b964077f8fa13701197c4035bd15a1ce756a0ae14",
+    "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/d2823262fff990e461b9949e365d69e7.png": "e6336bf7dbc733f116d93af5cafd0818f4aa30d9bb7c8ee967779f1d8c940389",
+    "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/eb776c9010f3e8cb37c996ed28ced040.png": "d16403cbed2b8d931dd7ad4cf2328cfdc0ad52e7ae888824ba7dd4d128438fe9",
+    "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/ecb9fee0c3fd0360315be4d364b7172a.png": "af282da46052d1c636c833e7e76c58f8db98faa0b2faa1db8e759d62a8426118",
+    "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/f17a928d2b84a862897355d764b27ea7.png": "daee38b7bc3dc3ba24d336cd33b44443200e154f1546fd3332bd01871f5759b5",
+    "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/f937d1f9c7834e9523c54d4eb501eb34.png": "6c7287266f1bc13b681e8c9d584499c3d90cacb3c246658a127f6ca539ecee2b",
+    "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/ffacdc18383a2965ed75755fd74ace0e.png": "fb97ee812f53d0859af6bdd0a0989c047f8e00651b84f87ad895ff8c7939d3de",
+    "packages/turbowarp-kamishibai-samples-urashima-4/beach.k4.yml": "dd9dd59421b6c93ab33fb473f0a0aecdd75031ec9ffc3b0355e6d65f44423a81",
+    "packages/turbowarp-kamishibai-samples-urashima-4/curtain-call.k4.yml": "69ad456da20bd09b2a88e8d0e30ce24e2bc568647e750dd0590fb349fd7e019d",
+    "packages/turbowarp-kamishibai-samples-urashima-4/dsl4-artifacts.lock.json": "eaeb0d35892215570e690e6583d19e3bfbc65be8389680ac18b3339b903efc98",
+    "packages/turbowarp-kamishibai-samples-urashima-4/dsl4-web-artifacts.lock.json": "c8cead6ae1f83e89258367fe60786bb1ad66269396846cd6452f0aa4a7d8811d",
+    "packages/turbowarp-kamishibai-samples-urashima-4/end-credit.k4.yml": "3fef1b681673de3cf6e7c13ca93a61564facdbac0b946271d455eaba56f44c9b",
+    "packages/turbowarp-kamishibai-samples-urashima-4/goodby-dragon-castle.k4.yml": "39fb1a325e8527ff5d0a9606669fcc51e0732f0272472fe1d9aa6470102b4bf3",
+    "packages/turbowarp-kamishibai-samples-urashima-4/home-village.k4.yml": "d95f0e71248b9f228a65a06cc741d1234aa58a95159c64d81682fa1bc7b432b9",
+    "packages/turbowarp-kamishibai-samples-urashima-4/ocean.k4.yml": "ac4e864c6c76c1586b3f6fee7f5e349cc4c8c2a24ac9a1f29526ed66ae0fbac8",
+    "packages/turbowarp-kamishibai-samples-urashima-4/open-the-box.k4.yml": "7b8474843d3a1538650cd6d68d8b037cecf78881c641a8d301c1a83e1539126f",
+    "packages/turbowarp-kamishibai-samples-urashima-4/opening.k4.yml": "aa8cdc59072dea857dc5aae2705c8110cef169b0bbffbccca85b9daa7dfc7ddc",
+    "packages/turbowarp-kamishibai-samples-urashima-4/project-assets-dsl4.yml": "b1ec8766318f7a74d5cbb8619c697e73b3c120074504eab12aede3dda876951a",
+    "packages/turbowarp-kamishibai-samples-urashima-4/project.source.json": "d01b27327695feb1b9b657bb4f3bb0f9ece79f8ad5d6197f012ce0c9ec036191",
+    "packages/turbowarp-kamishibai-samples-urashima-4/regret.k4.yml": "8a316321dfb0cb43c580e33db513fcde1c1bf890a5553c219b430fc8c40525f2",
+    "packages/turbowarp-kamishibai-samples-urashima-4/urashima.k4.yml": "43b6d0781ae9972d720c2a2b0a581fe836a370c3e81a0e4b5dfb7267a780193b",
+    "packages/turbowarp-kamishibai-samples-urashima-4/welcome-to-dragon-castle.k4.yml": "ea0282fa4b38a189e6f6f398109e98da1a925c06bf8f0303752a3fd94b905505"
+  },
+  "files": {
+    "card-scenes.gif": "796dd2ee01ef669b689cecc0cfd39b7c8aed58c685781ba37579578868d69880",
+    "card-scenes/01.webp": "7589e0e31d30b684396acd12f989cdb18ffea1cc4338fd604d897a6e44180ffc",
+    "card-scenes/02.webp": "d77b166ad0f3b9b06bad1b54d16144e7c840d7e41c5b509c8bffa8219bddfb60",
+    "card-scenes/03.webp": "1909b7cb4640e9845c3e69e8f2a09fd19a1a8c8d99907e98fdd30dfa19eb8086",
+    "card-scenes/04.webp": "2e259f15b9d4aeac42c4ffa2f670a5c1a33d62d3702da51587a70bdb1d0bf7cd"
+  }
+}

@@ -228,6 +228,13 @@ cover:
   backdrop: Beach1
   bgm: Ocean Wave
 bubbleStyles:
+  OpeningNarration:
+    placement: CENTER
+    visualStyle: NO_BUBBLE
+    textStyle: narration
+    continueIndicator:
+      frames: [DialogueNextA, DialogueNextB]
+      frameIntervalSeconds: 0.24
   Dialogue:
     textStyle: default
     visualStyle: NORMAL

@@ -142,6 +142,9 @@ export function verifyStructuredBlockSource(
     [`${runtimePrefix}animate`, 'SPEC'],
     [`${authoringPrefix}scene`, 'PROPERTIES'],
   ]);
+  if (extensionInfo.some((entry) => entry.blocks?.some(({opcode}) => opcode === 'narration'))) {
+    expectedArguments.set(runtimePrefix + 'narration', 'SPEC');
+  }
   if (narrativeEnabled) {
     expectedArguments.set(authoringPrefix + 'narrativeForEach', 'ITEMS');
     expectedArguments.set(authoringPrefix + 'narrativeLogicList', 'VALUES');

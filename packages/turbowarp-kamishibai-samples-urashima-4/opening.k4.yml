@@ -11,13 +11,16 @@ scenes:
         text: むかし
         styles: [OpeningNarration]
         seconds: 2
+        waitFor: advance
     - narration:
         text: むかし　むかし、
         styles: [OpeningNarration]
         seconds: 2
+        waitFor: advance
     - narration:
         text: |-
           むかし　むかし、
           あるところに...
         styles: [OpeningNarration]
         seconds: 2
+        waitFor: advance

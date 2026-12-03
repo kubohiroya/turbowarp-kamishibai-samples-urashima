@@ -3,6 +3,7 @@ import {copyFile, mkdir, readFile, rm, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
 import {retainPreviousPages} from './retain-pages.ts';
+import {readThumbnailGallery} from './thumbnail-gallery.ts';
 import {projectRoot, readAppRelease} from './app-dependency.ts';
 
 import {cp} from 'node:fs/promises';
@@ -37,6 +38,7 @@ assert.equal(
 );
 assert(new URL(publish.publicUrl).pathname.endsWith(`/${publish.edition}/stories/${publish.story}/`));
 
+const thumbnails = await readThumbnailGallery(projectRoot);
 const pages = path.join(projectRoot, 'dist/pages');
 const edition = path.join(pages, publish.edition);
 const story = path.join(edition, 'stories', publish.story);
@@ -51,6 +53,7 @@ const manifest = JSON.parse(await readFile(manifestPath, 'utf8')) as {
 };
 const detailsTemplate = (await readFile(path.join(site, 'details.html'), 'utf8'))
   .replaceAll('{{edition}}', publish.edition)
+  .replaceAll('{{thumbnailPath}}', thumbnails.href)
   .replaceAll('{{storyPath}}', `${publish.edition}/stories/${publish.story}/`)
   .replaceAll('{{encodedWorkUrl}}', encodeURIComponent(publish.publicUrl));
 const artifacts = {
@@ -72,6 +75,7 @@ for (const [id, record] of Object.entries(artifacts)) {
 }
 assert(!details.includes('{{'), 'Unresolved work detail placeholder.');
 await rm(pages, {recursive: true, force: true});
+await thumbnails.publish(pages);
 await copyUrashimaPublication(story);
 for (const version of ['3', '4']) {
   await promisify(execFile)(process.execPath, ['scripts/build-urashima-workspace.ts', version], {cwd: projectRoot});

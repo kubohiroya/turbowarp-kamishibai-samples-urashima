@@ -34,6 +34,7 @@ jobs:
           path: .tmp/app
       - uses: pnpm/action-setup@v6
       - run: pnpm install --frozen-lockfile
+      - run: node --test scripts/thumbnail-gallery.test.ts
       - working-directory: .tmp/app
         run: |
           pnpm install --frozen-lockfile

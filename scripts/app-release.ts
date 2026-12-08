@@ -312,25 +312,6 @@ export async function resolveAppRelease({
   };
 }
 
-/** A deployed snapshot can be newer than the committed one on a scheduled build. */
-export async function publishedAppReleaseDiffers(
-  current: AppRelease,
-  fetchImplementation: FetchLike = fetch,
-) {
-  const response = await fetchImplementation(
-    "https://kubohiroya.github.io/turbowarp-kamishibai-samples/app-release.json",
-    { signal: AbortSignal.timeout(60000), cache: "no-store" },
-  );
-  assert(
-    response.ok || response.status === 404,
-    `Cannot compare public app dependency (HTTP ${response.status}).`,
-  );
-  return (
-    response.status === 404 ||
-    JSON.stringify(await response.json()) !== JSON.stringify(current)
-  );
-}
-
 export async function syncAppRelease({
   root = projectRoot,
   ...options
@@ -376,24 +357,19 @@ export function appReleaseCheckSummary(
   lock: AppRelease,
   {
     changed,
-    comparedWithPublished,
     checkedAt,
   }: {
     changed: boolean;
-    comparedWithPublished: boolean;
     checkedAt: string;
   },
 ) {
-  const comparison = comparedWithPublished
-    ? "公開済みmanifest"
-    : "checkoutのsnapshot";
   return `## App公開版の確認
 
 - 確認時刻: ${checkedAt}
 - 検証済みRelease: ${lock.tag}
 - source commit: \`${lock.commit}\`
 - SB3 SHA-256: \`${lock.artifact.sha256}\`
-- 比較先: ${comparison}
+- 比較先: checkoutのsnapshot
 - 比較結果: ${changed ? "差分あり" : "差分なし"}
 
 これは依存の取得・照合結果です。公開完了はdeploy jobと公開URLで確認してください。
@@ -463,7 +439,6 @@ if (
         process.env.GITHUB_STEP_SUMMARY,
         appReleaseCheckSummary(committed, {
           changed,
-          comparedWithPublished: false,
           checkedAt: new Date().toISOString(),
         }),
       );
@@ -472,20 +447,14 @@ if (
     process.exit(0);
   }
   const { lock, changed } = await syncAppRelease();
-  const comparedWithPublished =
-    process.env.COMPARE_PUBLISHED_APP_RELEASE === "true";
-  const publish = comparedWithPublished
-    ? await publishedAppReleaseDiffers(lock)
-    : changed;
   if (process.env.GITHUB_STEP_SUMMARY)
     await appendFile(
       process.env.GITHUB_STEP_SUMMARY,
       appReleaseCheckSummary(lock, {
-        changed: publish,
-        comparedWithPublished,
+        changed,
         checkedAt: new Date().toISOString(),
       }),
     );
   if (process.env.GITHUB_OUTPUT)
-    await appendFile(process.env.GITHUB_OUTPUT, `changed=${publish}\n`);
+    await appendFile(process.env.GITHUB_OUTPUT, `changed=${changed}\n`);
 }

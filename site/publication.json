@@ -1,9 +1,9 @@
 {
   "title": "浦島太郎",
   "story": "urashima",
-  "edition": "editions/app-4.0.76-579c339",
-  "publicUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/app-4.0.76-579c339/stories/urashima/",
-  "samplesSourceCommit": "7995ebb3076bc4fd56af0029bf374ebe0055f5e2",
-  "appVersion": "4.0.76",
-  "workSourceCommit": "579c339c43d8a5eb1837651b2bddee2f52c314ef"
+  "edition": "editions/app-4.0.86-aa3b268",
+  "publicUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/app-4.0.86-aa3b268/stories/urashima/",
+  "samplesSourceCommit": "9b1a5a421eb7ea7acac58d29c62ec20c2b93b0bf",
+  "appVersion": "4.0.86",
+  "workSourceCommit": "aa3b2682d1c45161f9226384234a63222683dd9c"
 }

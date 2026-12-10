@@ -75,6 +75,7 @@ for (const [id, record] of Object.entries(artifacts)) {
 }
 assert(!details.includes('{{'), 'Unresolved work detail placeholder.');
 await rm(pages, {recursive: true, force: true});
+await cp(path.join(projectRoot, 'site/thumbnail-history'), path.join(pages, 'media'), {recursive: true});
 await thumbnails.publish(pages);
 await copyUrashimaPublication(story);
 for (const version of ['3', '4']) {

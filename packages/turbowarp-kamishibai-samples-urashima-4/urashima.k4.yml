@@ -1,6 +1,32 @@
 kamishibai: "4.0"
 titleScreen:
   title: 浦島太郎
+  scriptLicense: MPL-2.0
+  credits:
+    - title: 背景・人物のイラスト
+      author: Hiroya Kubo
+      license: MPL-2.0
+      licenseUrl: https://www.mozilla.org/MPL/2.0/
+    - title: Guitar Chords2
+      author: Scott Berdahl
+      source: https://scratch.mit.edu/credits
+      license: CC BY-SA 2.0
+      licenseUrl: https://creativecommons.org/licenses/by-sa/2.0/
+    - title: Medieval1・Medieval2
+      author: Beau Silver
+      source: https://scratch.mit.edu/credits
+      license: CC BY-SA 2.0
+      licenseUrl: https://creativecommons.org/licenses/by-sa/2.0/
+    - title: Odesong
+      author: Brendan Paolini
+      source: https://scratch.mit.edu/credits
+      license: CC BY-SA 2.0
+      licenseUrl: https://creativecommons.org/licenses/by-sa/2.0/
+    - title: Xylo2・Sewing Machine
+      author: Scratch 音声ライブラリ
+      source: https://scratch.mit.edu/credits
+      license: CC BY-SA 2.0
+      licenseUrl: https://creativecommons.org/licenses/by-sa/2.0/
 controls:
   keymaps:
     production:

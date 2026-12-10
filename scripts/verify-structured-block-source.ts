@@ -149,6 +149,10 @@ export function verifyStructuredBlockSource(
     expectedArguments.set(authoringPrefix + 'narrativeForEach', 'ITEMS');
     expectedArguments.set(authoringPrefix + 'narrativeLogicList', 'VALUES');
   }
+  if (editors.some(({opcodes}) => opcodes.includes(authoringPrefix + 'macro'))) {
+    expectedArguments.set(authoringPrefix + 'macro', 'VALUE');
+    expectedArguments.set(authoringPrefix + 'includeMacro', 'ARGS');
+  }
   assert.deepEqual(
     editors.flatMap((editor) => Array.from(editor.opcodes)).sort(),
     [

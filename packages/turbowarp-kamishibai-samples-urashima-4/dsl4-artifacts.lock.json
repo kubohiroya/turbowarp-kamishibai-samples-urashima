@@ -2,17 +2,17 @@
   "formatVersion": 1,
   "runtime": {
     "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
-    "version": "4.0.76",
-    "commit": "224f5b504836d410831924781546bfc1a9fd1c74",
-    "basePath": "app-base/kamishibai-4.0.76.sb3",
-    "baseSourceIdentity": "sha256:f0a83684207512564109b93cc959087c0cfb88b9f6ca9741ef3fa9fa331b41ac",
-    "baseSize": 1649815,
-    "baseSha256": "870b25c0f175c6b989ca526f061298e67a0d9a1551279d6695b24e13726704a2"
+    "version": "4.0.86",
+    "commit": "ae3378e73393cee309b3a1debf1188b993609dac",
+    "basePath": "app-base/kamishibai-4.0.86.sb3",
+    "baseSourceIdentity": "sha256:3710f6a885743b5df0b3ecf1bca2b695e809f406d28e62591b8ec96fa2bb7322",
+    "baseSize": 1756439,
+    "baseSha256": "318cc7b53ae3134b767fe4d0d6f7f7c0a1435f662aa89fd553a36b7f6b94a8bd"
   },
   "blockAuthoring": {
     "sourceSections": true,
     "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
-    "commit": "224f5b504836d410831924781546bfc1a9fd1c74"
+    "commit": "ae3378e73393cee309b3a1debf1188b993609dac"
   },
   "sb3Toolchain": {
     "package": "@kubohiroya/sb3-toolchain",
@@ -20,15 +20,15 @@
   },
   "source": {
     "path": "urashima.k4.yml",
-    "size": 7799,
-    "sha256": "43b6d0781ae9972d720c2a2b0a581fe836a370c3e81a0e4b5dfb7267a780193b",
+    "size": 8787,
+    "sha256": "e614d971add3eb4873565a595dd5a5dcb1294d6a2575bdba391d672cb892d0b0",
     "assetCount": 51,
     "remoteAssetCount": 3
   },
   "output": {
     "path": "urashima-4.0.sb3",
-    "size": 11085223,
-    "sha256": "4065d0361091207e3004a5cb941b9f8a3ca62265c8431813710087ae38c7b463",
+    "size": 11188344,
+    "sha256": "fb9cfe276be1b4d9f4ba01a4774290074de298f9a0b930672c41d6c3195b24f8",
     "archiveEntryCount": 11,
     "targetNames": [
       "Stage",
@@ -41,8 +41,8 @@
   },
   "blocksOutput": {
     "path": "urashima-blocks-4.0.sb3",
-    "size": 10365541,
-    "sha256": "bc46b98fee2e822e93133074cfc325da9e94b2ba2491aec7689f8feaf25d4080",
+    "size": 10439915,
+    "sha256": "9c16d5dc75bc485ed12b3c59a3fd6b651945e5c2032677ac47ac76a2b24fcf2e",
     "archiveEntryCount": 53,
     "targetNames": [
       "Stage",

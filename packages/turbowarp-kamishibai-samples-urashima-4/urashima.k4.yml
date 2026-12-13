@@ -30,11 +30,13 @@ titleScreen:
 controls:
   keymaps:
     production:
-      Space: rehearsal.skipPose
+      Space: navigation.nextAction
+      KeyP: rehearsal.skipPose
       ArrowRight: rehearsal.skipAction
       ArrowDown: rehearsal.skipScene
     rehearsal:
-      Space: rehearsal.skipPose
+      Space: navigation.nextAction
+      KeyP: rehearsal.skipPose
       ArrowRight: rehearsal.skipAction
       ArrowDown: rehearsal.skipScene
 assets:

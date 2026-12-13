@@ -84,8 +84,20 @@ for (const version of ['3', '4']) {
 }
 await copyFile(manifestPath, path.join(story, 'manifest.json'));
 
+const storyHtml = (await readFile(path.join(site, 'story.html'), 'utf8'))
+  .replaceAll('{{appVersion}}', (await readAppRelease()).version)
+  .replaceAll('{{encodedWorkUrl}}', encodeURIComponent(publish.publicUrl));
+assert(!storyHtml.includes('{{'), 'Unresolved story page placeholder.');
+for (const match of storyHtml.matchAll(/project_url=([^"&]+)/gu)) {
+  const projectUrl = decodeURIComponent(match[1]!);
+  assert(projectUrl.startsWith(publish.publicUrl), 'Editor link must use the current edition.');
+  const filename = projectUrl.slice(publish.publicUrl.length);
+  assert.match(filename, /^[a-z0-9.-]+\.sb3$/u);
+  assert((await stat(path.join(story, filename))).isFile(), `Missing editor project ${filename}`);
+}
+
 await Promise.all([
-  copyFile(path.join(site, 'story.html'), path.join(story, 'index.html')),
+  writeFile(path.join(story, 'index.html'), storyHtml),
   copyFile(path.join(site, 'site-shell.css'), path.join(edition, 'site-shell.css')),
   copyFile(path.join(site, 'favicon.png'), path.join(edition, 'favicon.png')),
   copyFile(path.join(site, 'publication.json'), path.join(edition, 'publication.json')),
@@ -94,7 +106,6 @@ await Promise.all([
   writeFile(path.join(pages, 'index.html'), details),
 ]);
 
-const storyHtml = await readFile(path.join(story, 'index.html'), 'utf8');
 for (const [html, directory] of [[storyHtml, story], [details, pages]] as const) {
   for (const match of html.matchAll(/(?:href|src|srcset)="([a-z0-9./-]+)"/giu)) {
     const relative = match[1]!;

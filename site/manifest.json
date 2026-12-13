@@ -2,7 +2,7 @@
   "formatVersion": 5,
   "sample": "urashima",
   "updatedAt": "2026-12-13",
-  "publicUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/app-4.0.88-7598824/stories/urashima/",
+  "publicUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/app-4.0.88-7210a95/stories/urashima/",
   "license": "MPL-2.0",
   "builder": {
     "package": "@kubohiroya/turbowarp-kamishibai-app",

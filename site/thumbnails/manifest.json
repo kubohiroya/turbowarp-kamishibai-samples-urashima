@@ -81,7 +81,6 @@
     "gif": "480x360, 1600ms/frame, 64 colors, no dithering, loop"
   },
   "sourceFiles": {
-    "app-release.json": "c2c052de83e16ac912235d6cbab9525249ce3e3eba483d377624de0c647ee315",
     "packages/turbowarp-kamishibai-samples-urashima-3/artifacts.lock.json": "18148d5978378e4a2a233fc7e2d4caeead75fda962b272acff9a40dd7bdbb2b9",
     "packages/turbowarp-kamishibai-samples-urashima-3/assets/images/04b206e9ecf2c990d9f440612578406c.png": "fc29da869e0f61649002eba831295ce2f5d58a9184f2a7045ab86f8ae3ec83e0",
     "packages/turbowarp-kamishibai-samples-urashima-3/assets/images/0ebda7a9a60220820caad99718852f63.png": "098cae109cfa0d5558dd9c113b57d22e456cf7f6337400327dc9fa117695ac3c",
@@ -137,8 +136,6 @@
     "packages/turbowarp-kamishibai-samples-urashima-4/assets/images/ffacdc18383a2965ed75755fd74ace0e.png": "fb97ee812f53d0859af6bdd0a0989c047f8e00651b84f87ad895ff8c7939d3de",
     "packages/turbowarp-kamishibai-samples-urashima-4/beach.k4.yml": "dd9dd59421b6c93ab33fb473f0a0aecdd75031ec9ffc3b0355e6d65f44423a81",
     "packages/turbowarp-kamishibai-samples-urashima-4/curtain-call.k4.yml": "69ad456da20bd09b2a88e8d0e30ce24e2bc568647e750dd0590fb349fd7e019d",
-    "packages/turbowarp-kamishibai-samples-urashima-4/dsl4-artifacts.lock.json": "56139b43e6ffe1080d92a1e1038b29d5d590c4d0677e9905f3c74c81fc44702d",
-    "packages/turbowarp-kamishibai-samples-urashima-4/dsl4-web-artifacts.lock.json": "5e4f53a556a8a44545b7820a1a5a3f01a8766f5cb0f9f18e1ea0d51d6f12b345",
     "packages/turbowarp-kamishibai-samples-urashima-4/end-credit.k4.yml": "3fef1b681673de3cf6e7c13ca93a61564facdbac0b946271d455eaba56f44c9b",
     "packages/turbowarp-kamishibai-samples-urashima-4/goodby-dragon-castle.k4.yml": "39fb1a325e8527ff5d0a9606669fcc51e0732f0272472fe1d9aa6470102b4bf3",
     "packages/turbowarp-kamishibai-samples-urashima-4/home-village.k4.yml": "d95f0e71248b9f228a65a06cc741d1234aa58a95159c64d81682fa1bc7b432b9",
@@ -149,7 +146,10 @@
     "packages/turbowarp-kamishibai-samples-urashima-4/project.source.json": "d01b27327695feb1b9b657bb4f3bb0f9ece79f8ad5d6197f012ce0c9ec036191",
     "packages/turbowarp-kamishibai-samples-urashima-4/regret.k4.yml": "8a316321dfb0cb43c580e33db513fcde1c1bf890a5553c219b430fc8c40525f2",
     "packages/turbowarp-kamishibai-samples-urashima-4/urashima.k4.yml": "e614d971add3eb4873565a595dd5a5dcb1294d6a2575bdba391d672cb892d0b0",
-    "packages/turbowarp-kamishibai-samples-urashima-4/welcome-to-dragon-castle.k4.yml": "ea0282fa4b38a189e6f6f398109e98da1a925c06bf8f0303752a3fd94b905505"
+    "packages/turbowarp-kamishibai-samples-urashima-4/welcome-to-dragon-castle.k4.yml": "ea0282fa4b38a189e6f6f398109e98da1a925c06bf8f0303752a3fd94b905505",
+    "site/thumbnails/capture-inputs/app-release.json": "c2c052de83e16ac912235d6cbab9525249ce3e3eba483d377624de0c647ee315",
+    "site/thumbnails/capture-inputs/packages/turbowarp-kamishibai-samples-urashima-4/dsl4-artifacts.lock.json": "56139b43e6ffe1080d92a1e1038b29d5d590c4d0677e9905f3c74c81fc44702d",
+    "site/thumbnails/capture-inputs/packages/turbowarp-kamishibai-samples-urashima-4/dsl4-web-artifacts.lock.json": "5e4f53a556a8a44545b7820a1a5a3f01a8766f5cb0f9f18e1ea0d51d6f12b345"
   },
   "files": {
     "card-scenes.gif": "4577fab99182c1b45a668124170dddd7d33a8fa3501d1b15406fc0cdfae6b4fa",

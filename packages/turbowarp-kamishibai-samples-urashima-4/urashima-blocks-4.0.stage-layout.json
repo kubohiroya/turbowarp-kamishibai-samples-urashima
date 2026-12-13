@@ -3,56 +3,56 @@
   "generator": "TurboWarp Plus editor workspace.cleanUp()",
   "scripts": {
     "dsl4SourceHat": {
-      "x": 629,
-      "y": 248
+      "x": 48,
+      "y": 736
     },
     "dsl4SourceHat1": {
-      "x": 629,
-      "y": 4744
+      "x": 941,
+      "y": 64
     },
     "dsl4SourceHat10": {
-      "x": 3629,
-      "y": 2376
+      "x": 1994,
+      "y": 4296
     },
     "dsl4SourceHat2": {
-      "x": 1522,
-      "y": 64
+      "x": 941,
+      "y": 616
     },
     "dsl4SourceHat3": {
-      "x": 1522,
-      "y": 2776
+      "x": 941,
+      "y": 3328
     },
     "dsl4SourceHat4": {
-      "x": 1522,
-      "y": 4088
+      "x": 941,
+      "y": 4640
     },
     "dsl4SourceHat5": {
-      "x": 2575,
-      "y": 64
+      "x": 941,
+      "y": 6400
     },
     "dsl4SourceHat6": {
-      "x": 2575,
-      "y": 1544
-    },
-    "dsl4SourceHat7": {
-      "x": 2575,
-      "y": 2656
-    },
-    "dsl4SourceHat8": {
-      "x": 3629,
+      "x": 1994,
       "y": 64
     },
+    "dsl4SourceHat7": {
+      "x": 1994,
+      "y": 1176
+    },
+    "dsl4SourceHat8": {
+      "x": 1994,
+      "y": 1984
+    },
     "dsl4SourceHat9": {
-      "x": 3629,
-      "y": 1208
+      "x": 1994,
+      "y": 3128
     },
     "embedded-yaml-root": {
       "x": 48,
       "y": 64
     },
     "kamishibaiReturnToTitleHat": {
-      "x": 629,
-      "y": 64
+      "x": 48,
+      "y": 552
     },
     "titleFlag": {
       "x": 48,

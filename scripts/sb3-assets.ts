@@ -26,7 +26,7 @@ import {readStoryArtifactRecords} from './story-artifact-records.ts';
  */
 
 export const manifestFilename = 'sb3-assets.json';
-export const repository = 'kubohiroya/turbowarp-kamishibai-samples';
+export const repository = 'kubohiroya/turbowarp-kamishibai-samples-urashima';
 const storiesDirectory = 'stories';
 const tekonaAppDirectory = 'packages/turbowarp-kamishibai-samples-tekona/stories/tekona';
 
@@ -85,7 +85,7 @@ export async function readSb3Manifest(root = projectRoot): Promise<Sb3Manifest> 
     assert.match(file.sha256, /^[a-f0-9]{64}$/u);
     assert.match(
       file.url,
-      new RegExp(`^https://github\\.com/(?:${repository}|kubohiroya/turbowarp-kamishibai-samples-urashima)/releases/download/sb3-[0-9]{8}-[a-f0-9]{8}/[^/]+\\.sb3$`, 'u'),
+      new RegExp(`^https://github\\.com/(?:${repository}|kubohiroya/turbowarp-kamishibai-samples)/releases/download/sb3-[0-9]{8}-[a-f0-9]{8}/[^/]+\\.sb3$`, 'u'),
       `${file.path}: must point at an sb3-* release of this work or the Samples repository.`,
     );
     if (file.runtime !== undefined) {

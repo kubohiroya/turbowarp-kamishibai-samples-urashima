@@ -104,12 +104,15 @@ export async function publishLatestPages(
   current: string,
   projects: readonly string[],
   label: string,
+  galleryPath: string,
 ): Promise<string> {
   assert(!path.isAbsolute(current) && !current.split('/').includes('..'));
   assert((await stat(path.join(pages, 'index.html'))).isFile(), 'Missing work detail page.');
+  assert.match(galleryPath, /^media\/card-scenes-[a-f0-9]{16}\/$/u);
   const latest = path.join(pages, 'latest');
   await rm(latest, {recursive: true, force: true});
   await cp(path.join(pages, current), latest, {recursive: true});
+  await cp(path.join(pages, galleryPath), path.join(latest, 'gallery'), {recursive: true});
   await writeFile(path.join(latest, 'index.html'), redirect(label));
   for (const project of projects) await assertLatestProject(latest, project);
   return latest;

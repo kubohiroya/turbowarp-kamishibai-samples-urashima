@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {copyFile, mkdir, readFile, rm, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
+import {publishLatestPages} from './latest-pages.ts';
 import {retainPreviousPages} from './retain-pages.ts';
 import {readThumbnailGallery} from './thumbnail-gallery.ts';
 import {projectRoot, readAppRelease} from './app-dependency.ts';
@@ -115,3 +116,5 @@ for (const [html, directory] of [[storyHtml, story], [details, pages]] as const)
 }
 
 await retainPreviousPages(projectRoot, pages);
+await publishLatestPages(pages, `${publish.edition}/stories/${publish.story}`,
+  ['urashima.sb3', 'urashima-4.0.sb3'], '浦島太郎の作品ページを開く');

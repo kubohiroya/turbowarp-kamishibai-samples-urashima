@@ -86,7 +86,7 @@ Plus Editor向けの `urashima-blocks-4.0.sb3` は、最終工程で拡張のJS�
 
 DSL 4.0 Web版だけを一時停止するときは、`sample.config.json`の`dsl4.web.enabled`を`false`にして再ビルドします。Web HTMLは生成されず、作品一覧と詳細画面は「準備中」表示へ戻ります。`dsl4-web-artifacts.lock.json`は保持されるため、`true`へ戻すと同じ成果物を再検証して公開できます。
 
-アセットや生成設定など、台本以外の入力を意図的に変更したときは、リポジトリルートで`pnpm update:artifacts-lock`を実行すると、両プロファイルとWeb版を実際に生成して`artifacts.lock.json`を再作成できます。その後の`pnpm build`では、再生成したロックとの一致を通常どおり検証します。
+DSL 3.2版のアセットや生成設定など、台本以外の入力を意図的に変更したときは、リポジトリルートで`pnpm update:artifacts-lock`を実行します。両プロファイルとWeb版を実際に生成し、`packages/turbowarp-kamishibai-samples-urashima-3/artifacts.lock.json`と`urashima.txt`を再作成します（`storyDate`は既存のロックの値を引き継ぎます）。その後の`pnpm build`では、再生成したロックとの一致を通常どおり検証します。
 
 コスチューム18件は汎用アプリの `Actor`、背景6件と音声20件は `Stage` に組み込みます。これにより、汎用ベースへ浦島太郎専用のScratch targetを追加せず、台本のactor定義からクローンを生成できます。
 

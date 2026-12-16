@@ -7,44 +7,64 @@
       "y": 736
     },
     "dsl4SourceHat1": {
-      "x": 941,
-      "y": 64
+      "x": 48,
+      "y": 2656
     },
     "dsl4SourceHat10": {
       "x": 1994,
-      "y": 4296
+      "y": 64
+    },
+    "dsl4SourceHat11": {
+      "x": 1994,
+      "y": 1544
+    },
+    "dsl4SourceHat12": {
+      "x": 1994,
+      "y": 2656
+    },
+    "dsl4SourceHat13": {
+      "x": 1994,
+      "y": 3464
+    },
+    "dsl4SourceHat14": {
+      "x": 1994,
+      "y": 4608
+    },
+    "dsl4SourceHat15": {
+      "x": 1994,
+      "y": 5776
     },
     "dsl4SourceHat2": {
-      "x": 941,
-      "y": 616
+      "x": 48,
+      "y": 3176
     },
     "dsl4SourceHat3": {
       "x": 941,
-      "y": 3328
+      "y": 64
     },
     "dsl4SourceHat4": {
       "x": 941,
-      "y": 4640
+      "y": 304
     },
     "dsl4SourceHat5": {
       "x": 941,
-      "y": 6400
+      "y": 1552
     },
     "dsl4SourceHat6": {
-      "x": 1994,
-      "y": 64
+      "x": 941,
+      "y": 1848
     },
     "dsl4SourceHat7": {
-      "x": 1994,
-      "y": 1176
+      "x": 941,
+      "y": 2400
     },
     "dsl4SourceHat8": {
-      "x": 1994,
-      "y": 1984
+      "x": 941,
+      "y": 5112
     },
     "dsl4SourceHat9": {
-      "x": 1994,
-      "y": 3128
+      "x": 941,
+      "y": 6424
     },
     "embedded-yaml-root": {
       "x": 48,

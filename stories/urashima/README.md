@@ -65,16 +65,18 @@ pnpm verify:urashima-dsl4
 rootの`app-release.json`に記録したTurboWarp-Kamishibai commitを、既定では隣接する`../turbowarp-kamishibai-app`にcheckoutして依存関係をインストールします。CIでは同じcommitを`.tmp/turbowarp-kamishibai-app`へcheckoutし、`TURBOWARP_KAMISHIBAI_APP_ROOT`でその場所を指定します。入力となる`base/kamishibai-4.0.sb3`も、同manifestのsource identity、サイズ、SHA-256で照合します。作品設定には依存版を保持しません。
 
 ```bash
-pnpm update:dsl4-artifacts
+pnpm update:urashima-dsl4
 ```
 
-このコマンドが、浦島太郎・my-urashima・tutorialのDSL 4.0 SB3、各artifact lock、Web版のartifact lock、tutorialの公開surfaceを一括更新する正規経路です。浦島太郎だけを更新するときは`pnpm update:urashima-dsl4`を使用します。処理は次の順で行います。
+このコマンドが、浦島太郎のDSL 4.0 SB3（`urashima-4.0.sb3`・`urashima-blocks-4.0.sb3`）、`dsl4-artifacts.lock.json`、Web版の`dsl4-web-artifacts.lock.json`を更新する正規経路です。`sb3-toolchain`などの依存を上げたときも、このコマンドでロックを更新します。処理は次の順で行います。
 
 1. `dsl4-inputs.lock.json`に固定したポーズモデルを必要時だけ取得し、Stars／TextPlaceholderを3.2 generic baseから検証付きで抽出する。
 2. 4.0 generic baseを`sb3-toolchain`へimportし、`project-assets-dsl4.yml`でUrashima／Turtle／Princess／Fish／Narration targetを追加して決定的再構築する。
 3. TurboWarp-Kamishibai CLIの`build-dsl4`で台本、画像、音声、ポーズモデルをbundled runtime componentへ埋め込む。
 4. 生成途中のSB3をもう一度`sb3-toolchain`へimportし、最終`urashima-4.0.sb3`を決定的再構築する。
 5. 完成したSB3をTurboWarp Packager 3.13.0へ渡し、二度の生成結果が一致することを確認してWeb版ロックを更新する。
+
+SB3本体はGitに含めず、GitHub Releaseの資産として`sb3-assets.json`に記録します。更新後は`pnpm sb3:status`で記録との差を確認し、SB3のバイト列が変わったときだけ`pnpm sb3:publish`で新しいReleaseへ載せて`sb3-assets.json`をコミットします。
 
 台本ブロックSB3は、同じ公開AppのCLIの生成結果を`sb3-toolchain`へimportし、編集用ラッパーが`extensions`属性を`configurable: true`として定義することを検証します。完成作品のfile素材bundleを引き継ぎ、公式`migrate-embedded-yaml`で独立root・設定文書・シーンごとの名前付き文書へ移行してから、最終SB3とlockを生成します。素材のバイト列、対象・衣装・音・変数と、場面・命令順を保持していることを検証します。
 

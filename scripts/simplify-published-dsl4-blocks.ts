@@ -108,6 +108,8 @@ async function simplifyNativeAssets(
   if (hasModules)
     for (const [sourcePath, moduleText] of Object.entries(graph.sources)) {
       if (sourcePath === graph.entryPath) continue;
+      // Asset-only documents hold declarations, not scenes kept behind "use this part".
+      if (!Object.hasOwn(record(parse(moduleText as string)), 'scenes')) continue;
       const moduleScenes = record(parse(moduleText as string).scenes);
       if (Object.keys(moduleScenes).some((scene) => Object.hasOwn(record(original.scenes), scene)))
         continue;
@@ -218,14 +220,32 @@ async function simplifyNativeAssets(
     // Scene-only modules retain their own authored declarations while media moves into native slots.
     const sources: Record<string, string> = {};
     const filenames = new Map<string, string>();
+    // Asset-only documents keep the simplified declarations of their own ids; the entry keeps the rest.
+    const simplifiedAssets = {...record(simplified.source.assets)};
+    const emptyModules = new Set<string>();
     for (const [sourcePath, text] of Object.entries(graph.sources)) {
       if (sourcePath === graph.entryPath) continue;
-      assert.deepEqual(Object.keys(parse(text as string)), ['scenes']);
+      const keys = Object.keys(record(parse(text as string)));
+      assert(keys.length === 0 || (keys.length === 1 && (keys[0] === 'scenes' || keys[0] === 'assets')),
+        `${sourcePath} must hold only scenes or only assets.`);
       const {targetName, blockId} = graph.sourceLocations[sourcePath];
       const target = project.targets.find((candidate: {name: string}) => candidate.name === targetName);
       const filename = target.blocks[blockId].inputs.LABEL[1][1];
       assert(typeof filename === 'string' && !Object.hasOwn(sources, filename));
       filenames.set(sourcePath, filename);
+      if (keys.length === 0) {
+        sources[filename] = text as string;
+        continue;
+      }
+      if (keys[0] === 'assets') {
+        const assets = Object.fromEntries(Object.keys(record(parse(text as string).assets))
+          .filter((id) => Object.hasOwn(simplifiedAssets, id))
+          .map((id) => [id, simplifiedAssets[id]]));
+        for (const id of Object.keys(assets)) delete simplifiedAssets[id];
+        if (Object.keys(assets).length === 0) emptyModules.add(sourcePath);
+        else sources[filename] = stringify({assets}, {lineWidth: 0});
+        continue;
+      }
       if (retainedModules.has(sourcePath)) {
         sources[filename] = text as string;
         continue;
@@ -240,6 +260,8 @@ async function simplifyNativeAssets(
       }, {lineWidth: 0});
     }
     const {scenes: _scenes, ...definitions} = simplified.source;
+    if (Object.keys(simplifiedAssets).length) definitions.assets = simplifiedAssets;
+    else delete definitions.assets;
     const entrySource = parse(entry);
     const include = entrySource.include as string | string[];
     const filenameOf = (sourcePath: string) => {
@@ -257,7 +279,7 @@ async function simplifyNativeAssets(
       : undefined;
     sources[graph.entryPath] = stringify({
       ...definitions,
-      include: [include].flat().map(filenameOf),
+      include: [include].flat().filter((p) => !emptyModules.has(p as string)).map(filenameOf),
       ...(invalidate ? {invalidate} : {}),
     });
     sourceGraph = await createDsl4BlockSourceGraph({...graph, sources});

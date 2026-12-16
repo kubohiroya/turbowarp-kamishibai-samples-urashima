@@ -28,6 +28,7 @@ import {assertSameBytes} from './same-bytes.ts';
 import {arrangeSb3} from './arrange-sb3.ts';
 import {layOutStageScripts, stageLayoutPath} from './stage-layout.ts';
 import {requireFresh} from './artifact-freshness.ts';
+import {attachConfigurationDeclarations, writeBlockSourceWithAssetModules} from './block-asset-modules.ts';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const storyDirectory = urashima4Directory;
@@ -311,6 +312,10 @@ export async function buildUrashimaDsl4({
     ));
     const project = inspectProject(canonicalBytes);
     const blocksPath = path.join(temporaryDirectory, 'block-source.sb3');
+    // The block edition keeps each Stage script short: asset declarations get documents of their own.
+    const blockSourcePath = await writeBlockSourceWithAssetModules(
+      storyDirectory, path.basename(sourcePath), path.join(temporaryDirectory, 'block-story'),
+    );
     commandResult(
       process.execPath,
       [
@@ -318,7 +323,7 @@ export async function buildUrashimaDsl4({
         'author-block-dsl',
         ...blockAuthoring.authorOptions,
         '--input',
-        sourcePath,
+        blockSourcePath,
         '--base',
         actorBasePath,
         '--output',
@@ -328,7 +333,9 @@ export async function buildUrashimaDsl4({
       ],
       {cwd: blockAuthoring.root},
     );
+    await attachConfigurationDeclarations(blocksPath, blockAuthoring.root);
     await simplifyPublishedDsl4Blocks(blocksPath, blockAuthoring.root, blockAuthoring.identity.sourceSections ?? false, storyDirectory);
+    await attachConfigurationDeclarations(blocksPath, blockAuthoring.root);
     const migratedBlocks = await buildEditableBlockSource(
       blocksPath,
       path.join(temporaryDirectory, 'editable-block-source'),

@@ -15,6 +15,7 @@
   "scripts": {
     "build": "node scripts/build-work-pages.ts",
     "fetch:inputs": "node scripts/sb3-assets.ts fetch",
+    "update:artifacts-lock": "node scripts/build-urashima-workspace.ts 3 --write-lock",
     "update:urashima-dsl4": "node scripts/build-urashima-workspace.ts 4 --write-lock",
     "sb3:status": "node scripts/sb3-assets.ts status",
     "sb3:publish": "node scripts/sb3-assets.ts publish"

@@ -14,6 +14,8 @@ TurboWarp 紙芝居の作品ソース、ビルド、GitHub Pages の公開設定
 
 **公開方式**：GitHub Actions（`.github/workflows/pages.yml`）が、`main` へのマージ時にビルド・検証して GitHub Pages へ自動公開します。`gh-pages` ブランチは使いません。方式の選び方はカタログの[公開方式の方針](https://github.com/kubohiroya/turbowarp-kamishibai-samples/blob/main/AGENTS.md#作品リポジトリのpages公開方式)に従います。
 
+過去の公開版は、`legacy/pages-<版ID>` ブランチに残した公開時のスナップショットを `pnpm previous-pages:publish` で ZIP にし、GitHub Release（`pages-<日付>-<ハッシュ>`）に保存します。Pages には現行版と、各公開版の案内ページとメタデータ（`/<版ID>/`・`/<版ID>/metadata.json`）だけを配信し、旧版の URL は案内ページへ転送します。
+
 ## ローカルビルド
 
 `.nvmrc` の Node.js と `package.json` の pnpm を使います。`app-release.json` が指すコミットで App をチェックアウトし、App で `pnpm install --frozen-lockfile` と `pnpm run build:lib` を実行します。

@@ -18,7 +18,9 @@
     "update:artifacts-lock": "node scripts/build-urashima-workspace.ts 3 --write-lock",
     "update:urashima-dsl4": "node scripts/build-urashima-workspace.ts 4 --write-lock",
     "sb3:status": "node scripts/sb3-assets.ts status",
-    "sb3:publish": "node scripts/sb3-assets.ts publish"
+    "sb3:publish": "node scripts/sb3-assets.ts publish",
+    "previous-pages:status": "node scripts/previous-pages.ts status",
+    "previous-pages:publish": "node scripts/previous-pages.ts publish"
   },
   "engines": {
     "node": ">=24"

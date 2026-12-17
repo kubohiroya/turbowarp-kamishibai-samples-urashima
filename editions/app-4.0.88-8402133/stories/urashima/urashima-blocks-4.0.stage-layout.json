@@ -1,0 +1,87 @@
+{
+  "formatVersion": 1,
+  "generator": "TurboWarp Plus editor workspace.cleanUp()",
+  "scripts": {
+    "dsl4SourceHat": {
+      "x": 48,
+      "y": 736
+    },
+    "dsl4SourceHat1": {
+      "x": 48,
+      "y": 2656
+    },
+    "dsl4SourceHat10": {
+      "x": 1994,
+      "y": 64
+    },
+    "dsl4SourceHat11": {
+      "x": 1994,
+      "y": 1544
+    },
+    "dsl4SourceHat12": {
+      "x": 1994,
+      "y": 2656
+    },
+    "dsl4SourceHat13": {
+      "x": 1994,
+      "y": 3464
+    },
+    "dsl4SourceHat14": {
+      "x": 1994,
+      "y": 4608
+    },
+    "dsl4SourceHat15": {
+      "x": 1994,
+      "y": 5776
+    },
+    "dsl4SourceHat2": {
+      "x": 48,
+      "y": 3176
+    },
+    "dsl4SourceHat3": {
+      "x": 941,
+      "y": 64
+    },
+    "dsl4SourceHat4": {
+      "x": 941,
+      "y": 304
+    },
+    "dsl4SourceHat5": {
+      "x": 941,
+      "y": 1552
+    },
+    "dsl4SourceHat6": {
+      "x": 941,
+      "y": 1848
+    },
+    "dsl4SourceHat7": {
+      "x": 941,
+      "y": 2400
+    },
+    "dsl4SourceHat8": {
+      "x": 941,
+      "y": 5112
+    },
+    "dsl4SourceHat9": {
+      "x": 941,
+      "y": 6424
+    },
+    "embedded-yaml-root": {
+      "x": 48,
+      "y": 64
+    },
+    "kamishibaiReturnToTitleHat": {
+      "x": 48,
+      "y": 552
+    },
+    "titleFlag": {
+      "x": 48,
+      "y": 184
+    },
+    "titleStageClick": {
+      "x": 48,
+      "y": 368
+    }
+  },
+  "comments": {}
+}

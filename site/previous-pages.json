@@ -3,54 +3,108 @@
     "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-urashima.git",
     "ref": "legacy/pages-samples-d316974",
     "commit": "c14c3dcf4194bc8d5fef1e24e47da03579718b0a",
-    "edition": "editions/samples-d316974"
+    "edition": "editions/samples-d316974",
+    "archive": {
+      "name": "pages-samples-d316974.zip",
+      "size": 92804596,
+      "sha256": "b154f83962a10c3c3e940805239135e78de38ab6792e47228a67f9356659199b",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-urashima/releases/download/pages-20261217-8ee7b10d/pages-samples-d316974.zip"
+    }
   },
   {
     "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-urashima.git",
     "ref": "legacy/pages-samples-7995ebb",
     "commit": "454b593de91699177960832eed3f7442e21769c2",
-    "edition": "editions/samples-7995ebb"
+    "edition": "editions/samples-7995ebb",
+    "archive": {
+      "name": "pages-samples-7995ebb.zip",
+      "size": 92804373,
+      "sha256": "3c5a09b20f609a62471e5c6367cceff021fde7ad2fb384a3f99edb9fed7ed999",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-urashima/releases/download/pages-20261217-8ee7b10d/pages-samples-7995ebb.zip"
+    }
   },
   {
     "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-urashima.git",
     "ref": "legacy/pages-app-4.0.74-2b718cd",
     "commit": "f6e4d22876b558cf7cace73bd17ba1e319080fd0",
-    "edition": "editions/app-4.0.74-2b718cd"
+    "edition": "editions/app-4.0.74-2b718cd",
+    "archive": {
+      "name": "pages-app-4.0.74-2b718cd.zip",
+      "size": 92817417,
+      "sha256": "df23060eb505213eeaab55f4f0b8ed2cdf5df5241e5bf05fa049e4c23e385dc8",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-urashima/releases/download/pages-20261217-8ee7b10d/pages-app-4.0.74-2b718cd.zip"
+    }
   },
   {
     "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-urashima.git",
     "ref": "legacy/pages-app-4.0.74-850dc39",
     "commit": "faa753ad128e9f99dfeff971b0010cb5af64210f",
-    "edition": "editions/app-4.0.74-850dc39"
+    "edition": "editions/app-4.0.74-850dc39",
+    "archive": {
+      "name": "pages-app-4.0.74-850dc39.zip",
+      "size": 92823116,
+      "sha256": "ca8c167cf53aab155197ec3174f1fb04dc51f898604ffa7a546c4ed41d1db87e",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-urashima/releases/download/pages-20261217-8ee7b10d/pages-app-4.0.74-850dc39.zip"
+    }
   },
   {
     "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-urashima.git",
     "ref": "legacy/pages-app-4.0.76-579c339",
     "commit": "05fbc495ab66e2eb5ffb248d427ad1d5f92649d4",
-    "edition": "editions/app-4.0.76-579c339"
+    "edition": "editions/app-4.0.76-579c339",
+    "archive": {
+      "name": "pages-app-4.0.76-579c339.zip",
+      "size": 92833337,
+      "sha256": "537c80564b81819ff422e3574f08ff47c07c62478ea2f4b38a19cdc21b7f8872",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-urashima/releases/download/pages-20261217-8ee7b10d/pages-app-4.0.76-579c339.zip"
+    }
   },
   {
     "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-urashima.git",
     "ref": "legacy/pages-app-4.0.86-aa3b268",
     "commit": "0604cd7bba30eb7c10c375ee8990b9ec8450b7f8",
-    "edition": "editions/app-4.0.86-aa3b268"
+    "edition": "editions/app-4.0.86-aa3b268",
+    "archive": {
+      "name": "pages-app-4.0.86-aa3b268.zip",
+      "size": 93212878,
+      "sha256": "44b10ce500b25a4b08205d1a8101698531eb52941a37cd23afa4ce7eddecad7b",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-urashima/releases/download/pages-20261217-8ee7b10d/pages-app-4.0.86-aa3b268.zip"
+    }
   },
   {
     "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-urashima.git",
     "ref": "legacy/pages-app-4.0.88-7210a95",
     "commit": "53a40d6dee509b93180a1dae4d2e38e0fde3566c",
-    "edition": "editions/app-4.0.88-7210a95"
+    "edition": "editions/app-4.0.88-7210a95",
+    "archive": {
+      "name": "pages-app-4.0.88-7210a95.zip",
+      "size": 93262311,
+      "sha256": "c755ac3c8882ad867173019a0b7e86113a56dea7431eb077934424459ab93dbc",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-urashima/releases/download/pages-20261217-8ee7b10d/pages-app-4.0.88-7210a95.zip"
+    }
   },
   {
     "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-urashima.git",
     "ref": "legacy/pages-app-4.0.88-139aa4a",
     "commit": "d50bbee6c9a25b7b1ad0fd0204a734a6ce91d70b",
-    "edition": "editions/app-4.0.88-139aa4a"
+    "edition": "editions/app-4.0.88-139aa4a",
+    "archive": {
+      "name": "pages-app-4.0.88-139aa4a.zip",
+      "size": 93262802,
+      "sha256": "05936772bebd97c73fff902bc10f18a00083fc9de7d18448651de77d76a1107b",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-urashima/releases/download/pages-20261217-8ee7b10d/pages-app-4.0.88-139aa4a.zip"
+    }
   },
   {
     "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-urashima.git",
     "ref": "legacy/pages-app-4.0.88-37710e3",
     "commit": "60a22c5d7f5da5dc597634cfdaa23fbe7c78918b",
-    "edition": "editions/app-4.0.88-37710e3"
+    "edition": "editions/app-4.0.88-37710e3",
+    "archive": {
+      "name": "pages-app-4.0.88-37710e3.zip",
+      "size": 93263013,
+      "sha256": "b5466357cd24b13420ac8a4627b68fd3cdf408278d84158d726ae6b60c40f0d0",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-urashima/releases/download/pages-20261217-8ee7b10d/pages-app-4.0.88-37710e3.zip"
+    }
   }
 ]

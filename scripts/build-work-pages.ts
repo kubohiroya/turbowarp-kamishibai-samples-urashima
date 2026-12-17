@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import {copyFile, mkdir, readFile, rm, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
+import {publishEditionPages, renderEditionHistory} from './edition-pages.ts';
 import {publishLatestPages} from './latest-pages.ts';
+import {readPreviousEditions} from './previous-pages.ts';
 import {retainPreviousPages} from './retain-pages.ts';
 import {readThumbnailGallery} from './thumbnail-gallery.ts';
 import {projectRoot, readAppRelease} from './app-dependency.ts';
@@ -39,6 +41,7 @@ assert.equal(
 );
 assert(new URL(publish.publicUrl).pathname.endsWith(`/${publish.edition}/stories/${publish.story}/`));
 
+const previousEditions = await readPreviousEditions(projectRoot);
 const thumbnails = await readThumbnailGallery(projectRoot);
 const pages = path.join(projectRoot, 'dist/pages');
 const edition = path.join(pages, publish.edition);
@@ -55,6 +58,8 @@ const manifest = JSON.parse(await readFile(manifestPath, 'utf8')) as {
 const detailsTemplate = (await readFile(path.join(site, 'details.html'), 'utf8'))
   .replaceAll('{{edition}}', publish.edition)
   .replaceAll('{{thumbnailPath}}', thumbnails.href)
+  .replaceAll('{{editionPath}}', path.posix.basename(publish.edition) + '/')
+  .replaceAll('{{previousEditions}}', renderEditionHistory(previousEditions))
   .replaceAll('{{storyPath}}', `${publish.edition}/stories/${publish.story}/`)
   .replaceAll('{{encodedWorkUrl}}', encodeURIComponent(publish.publicUrl));
 const artifacts = {
@@ -107,6 +112,9 @@ await Promise.all([
   writeFile(path.join(pages, 'index.html'), details),
 ]);
 
+await retainPreviousPages(projectRoot, pages);
+await publishEditionPages(pages, publish, previousEditions, 'web-4.0/index.html');
+
 for (const [html, directory] of [[storyHtml, story], [details, pages]] as const) {
   for (const match of html.matchAll(/(?:href|src|srcset)="([a-z0-9./-]+)"/giu)) {
     const relative = match[1]!;
@@ -115,6 +123,5 @@ for (const [html, directory] of [[storyHtml, story], [details, pages]] as const)
   }
 }
 
-await retainPreviousPages(projectRoot, pages);
 await publishLatestPages(pages, `${publish.edition}/stories/${publish.story}`,
   ['urashima.sb3', 'urashima-4.0.sb3'], '浦島太郎の作品ページを開く', thumbnails.href);

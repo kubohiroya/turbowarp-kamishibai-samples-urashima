@@ -4,16 +4,12 @@ import {createHash} from 'node:crypto';
 import {access, cp, mkdir, readFile, readdir} from 'node:fs/promises';
 import path from 'node:path';
 
-interface PreviousEdition {
-  repository: string;
-  ref: string;
-  commit: string;
-  edition: string;
-}
+import {readPreviousEditions} from './previous-pages.ts';
+
 
 /** Copy previous edition URLs from their exact, verified Pages snapshot. */
 export async function retainPreviousPages(root: string, pages: string): Promise<void> {
-  const history = JSON.parse(await readFile(path.join(root, 'site/previous-pages.json'), 'utf8')) as PreviousEdition[];
+  const history = (await readPreviousEditions(root)).filter(({retainUrl}) => retainUrl);
   for (const {repository, ref, commit, edition} of history) {
     assert.match(edition, /^editions\/(?:samples-[a-f0-9]{7}|app-4\.0\.\d+-[a-f0-9]{7})$/u);
     assert.equal(ref, `legacy/pages-${path.basename(edition)}`);

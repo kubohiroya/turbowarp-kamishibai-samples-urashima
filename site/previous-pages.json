@@ -4,6 +4,7 @@
     "ref": "legacy/pages-samples-d316974",
     "commit": "c14c3dcf4194bc8d5fef1e24e47da03579718b0a",
     "edition": "editions/samples-d316974",
+    "retainUrl": true,
     "archive": {
       "name": "pages-samples-d316974.zip",
       "size": 92804596,
@@ -52,6 +53,7 @@
     "ref": "legacy/pages-app-4.0.76-579c339",
     "commit": "05fbc495ab66e2eb5ffb248d427ad1d5f92649d4",
     "edition": "editions/app-4.0.76-579c339",
+    "retainUrl": true,
     "archive": {
       "name": "pages-app-4.0.76-579c339.zip",
       "size": 92833337,
@@ -100,6 +102,7 @@
     "ref": "legacy/pages-app-4.0.88-37710e3",
     "commit": "60a22c5d7f5da5dc597634cfdaa23fbe7c78918b",
     "edition": "editions/app-4.0.88-37710e3",
+    "retainUrl": true,
     "archive": {
       "name": "pages-app-4.0.88-37710e3.zip",
       "size": 93263013,
@@ -112,7 +115,6 @@
     "ref": "legacy/pages-app-4.0.88-8402133",
     "commit": "7a5f23999a9131deed3e595fb4e536fccbc3ba61",
     "edition": "editions/app-4.0.88-8402133",
-    "retainUrl": true,
     "archive": {
       "name": "pages-app-4.0.88-8402133.zip",
       "size": 93263604,

@@ -10,24 +10,24 @@
     },
     {
       "path": "stories/urashima/urashima-4.0.sb3",
-      "size": 11202398,
-      "sha256": "e8aaf0751320d1457bba489c2770cfa94a8f5067a9fb8071f3da9e8a650dd1de",
-      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-urashima/releases/download/sb3-20261213-1e1c83fc/urashima-4.0.sb3",
+      "size": 11213095,
+      "sha256": "9764dcd4d4daa10d007e3805d1ea70ada0fa8d29f517cd957c550c72561ef70b",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-urashima/releases/download/sb3-20261217-755370cc/urashima-4.0.sb3",
       "runtime": {
         "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
-        "version": "4.0.88",
-        "commit": "1e8ff47310dc2a336443c3a3c6b0507a8994ace1"
+        "version": "4.0.103",
+        "commit": "e1e52ccecc01517f360cdbc9a01533f6500cfe50"
       }
     },
     {
       "path": "stories/urashima/urashima-blocks-4.0.sb3",
-      "size": 10448581,
-      "sha256": "5d095b824fa298acfb8615959fab75881a7afcd643f3f7449ca8c867b909a12a",
-      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-urashima/releases/download/sb3-20261216-9629d3df/urashima-blocks-4.0.sb3",
+      "size": 10458864,
+      "sha256": "f61dcad7656df9a3c9c3d855613aeb6fcaba436d77ac77d792d78f077404264e",
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-samples-urashima/releases/download/sb3-20261217-755370cc/urashima-blocks-4.0.sb3",
       "runtime": {
         "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
-        "version": "4.0.88",
-        "commit": "1e8ff47310dc2a336443c3a3c6b0507a8994ace1"
+        "version": "4.0.103",
+        "commit": "e1e52ccecc01517f360cdbc9a01533f6500cfe50"
       }
     }
   ]

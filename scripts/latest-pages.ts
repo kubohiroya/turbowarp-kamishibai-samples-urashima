@@ -65,7 +65,14 @@ export async function assertLatestProject(latest: string, project: string): Prom
   assert(sb3, `The generation record in latest/ does not list ${project}.`);
   const version = runtimeVersion(generation.runtime, lock?.builder);
   assert(version, `The generation record in latest/ does not name the App version of ${project}.`);
-  await assertArtifact(latest, sb3);
+  const delivery = record(record(generation.deliveries)?.[project]);
+  if (generation.deliveries !== undefined) {
+    const delivered = artifact(delivery);
+    assert(delivered && delivered.path === project && delivery?.inputSha256 === sb3.sha256);
+    await assertArtifact(latest, delivered);
+  } else {
+    await assertArtifact(latest, sb3);
+  }
 
   const bundledWeb = record(generation.web);
   const web = bundledWeb ?? (lock && dsl4 ? await json(path.join(latest, 'dsl4-web-artifacts.lock.json')) : undefined);

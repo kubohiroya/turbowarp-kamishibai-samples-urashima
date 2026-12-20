@@ -1,3 +1,4 @@
+import {publishLoaderProjects} from './publish-loader-projects.ts';
 import assert from 'node:assert/strict';
 import {copyFile, mkdir, readFile, rm, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
@@ -125,3 +126,5 @@ for (const [html, directory] of [[storyHtml, story], [details, pages]] as const)
 
 await publishLatestPages(pages, `${publish.edition}/stories/${publish.story}`,
   ['urashima.sb3', 'urashima-4.0.sb3'], '浦島太郎の作品ページを開く', thumbnails.href);
+
+await publishLoaderProjects(pages, publish.publicUrl, (await readAppRelease()).version, ['dsl4-artifacts.lock.json', 'artifacts.lock.json']);

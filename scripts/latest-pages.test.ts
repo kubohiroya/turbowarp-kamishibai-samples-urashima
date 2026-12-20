@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 
-import {publishLatestPages} from './latest-pages.ts';
+import {assertLatestProject, publishLatestPages} from './latest-pages.ts';
 
 const gallery = 'media/card-scenes-0123456789abcdef/';
 const runtime = {repository: 'https://github.com/kubohiroya/turbowarp-kamishibai-app', version: '4.0.88'};
@@ -77,4 +77,38 @@ test('latest/ reads a separate DSL 4 Web lock linked to the SB3', async (t) => {
   await writeFile(path.join(directory, 'dsl4-web-artifacts.lock.json'),
     JSON.stringify({input: entry('work-4.0.sb3', 'sb3'), output: entry('web-4.0/index.html', 'web')}));
   await publishLatestPages(pages, story, ['work-4.0.sb3'], 'work', gallery);
+});
+
+test('a loader download must match both its delivery digest and the original Web input', async t => {
+  const {pages, story} = await fixture();
+  t.after(() => rm(pages, {recursive: true, force: true}));
+  const dir = path.join(pages, story);
+  const name = 'work-4.0.sb3';
+  const output = entry(name, 'sb3');
+  const delivery = {...entry(name, 'small'), inputSha256: output.sha256};
+  const save = () => writeFile(path.join(dir, 'dsl4-artifacts.lock.json'), JSON.stringify({
+    runtime, output, deliveries: {[name]: delivery}, web: {input: output, output: entry('web-4.0/index.html', 'web')},
+  }));
+  await save();
+  await assert.rejects(assertLatestProject(dir, name));
+  await writeFile(path.join(dir, name), 'small');
+  assert.equal((await assertLatestProject(dir, name)).sb3, runtime.version);
+  delivery.inputSha256 = '0'.repeat(64);
+  await save();
+  await assert.rejects(assertLatestProject(dir, name));
+});
+
+test('only official JS for the selected release can be referenced', async () => {
+  const {pinnedRuntime, identifyRuntime} = await import('./release-runtime.ts');
+  const {readAppRelease} = await import('./app-dependency.ts');
+  const {version} = await readAppRelease();
+  for (const profile of ['playback', 'narrative'] as const) {
+    const spec = pinnedRuntime(version, profile);
+    assert.equal(spec.source.type, 'remote-cacheable');
+    assert(spec.source.url.includes('turbowarp-kamishibai-app@' + version + '/'));
+    assert.deepEqual(identifyRuntime(version, spec.sha256), spec);
+    assert.throws(() => pinnedRuntime('latest', profile));
+    assert.throws(() => pinnedRuntime('4.0.999999', profile));
+    assert.throws(() => identifyRuntime(version, '0'.repeat(64)));
+  }
 });

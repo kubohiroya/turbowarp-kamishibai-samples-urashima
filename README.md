@@ -10,7 +10,7 @@ TurboWarp 紙芝居の作品ソース、ビルド、GitHub Pages の公開設定
 - [移行元の Samples コミット](https://github.com/kubohiroya/turbowarp-kamishibai-samples/tree/d316974f90b6bb3e57e20b83cbf6abada5b0597c)
 - [App 4.0.68 の公開版](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.68)
 
-版をまたいで変わらない固定 URL として `/latest/` も公開します。`/latest/` は現行版の作品フォルダーの写しで、`/latest/urashima.sb3`、`/latest/urashima-4.0.sb3` と、その生成記録（lock・manifest）、記録が指す Web 版を同じ相対パスで置きます。`/latest/` を開くと作品ページへ移ります。ビルドは、生成記録の版とハッシュが `/latest/` の SB3 と Web 版に一致しないと失敗します。
+版をまたいで変わらない固定 URL として `/latest/` も公開します。`/latest/` は現行版の配布用フォルダーで、`/latest/urashima.sb3`、`/latest/urashima-4.0.sb3` と、その生成記録（lock・manifest）、記録が指す Web 版を同じ相対パスで置きます。`/latest/` を開くと作品ページへ移ります。ビルドは、生成記録の版とハッシュが `/latest/` の SB3 と Web 版に一致しないと失敗します。
 
 **公開方式**：GitHub Actions（`.github/workflows/pages.yml`）が、`main` へのマージ時にビルド・検証して GitHub Pages へ自動公開します。`gh-pages` ブランチは使いません。方式の選び方はカタログの[公開方式の方針](https://github.com/kubohiroya/turbowarp-kamishibai-samples/blob/main/AGENTS.md#作品リポジトリのpages公開方式)に従います。
 
@@ -27,3 +27,15 @@ TURBOWARP_KAMISHIBAI_APP_ROOT=/path/to/verified-app pnpm build
 ```
 
 `dist/pages/` が公開成果物です。移行時の版付きパスは `site/publication.json` にあります。新版に切り替えるときは、旧版を ZIP にして Release に保存します（下記）。
+
+### 作品ごとの版更新
+
+`turbowarp-plus-packages` の作業ディレクトリで次のコマンドを実行すると、対象と配布物を確認できます。変更を適用する場合だけ `--apply` を付けます。
+
+```sh
+npm run pin:kamishibai -- turbowarp-kamishibai-samples-urashima --repos-dir ~/Dev --version 4.0.113
+```
+
+`app-release.json` は公開済みの App、`runtime-assets.json` はその版の公式 JS の URL と SHA-256 を記録します。再生成時は対象版の素材を使います。App の新規公開だけで作品の固定記録は更新されません。
+
+配布用 SB3 は版付きの入力を検証した後に作成します。元の版のファイルと Web 版の入力記録は維持し、変換前後のハッシュを `latest/` 内の生成記録の `deliveries` に残します。作品ページのダウンロード・編集リンクは `projects/<SHA-256>/` の配布用ファイルを参照します。対応しないランタイムが見つかった場合は再生成を停止します。

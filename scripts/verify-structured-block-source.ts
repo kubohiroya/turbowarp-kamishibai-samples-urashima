@@ -175,11 +175,10 @@ export function verifyStructuredBlockSource(
     entry.blocks?.some((block) => block.opcode === 'useSection'),
   );
   const section = info?.blocks?.find((block) => block.opcode === 'useSection');
+  // App 4.0.105 enabled source sections by default, so the unified runtime shows useSection
+  // whenever the build enables them, not only when the project already uses one.
   assert(
-    section && section.hideFromPalette === !(legacy
-      ? buildConfig.blockAuthoring.sourceSections ?? false
-      : project.targets.some(target => Object.values(target.blocks).some(block =>
-          block.opcode === authoringPrefix + 'useSection'))),
+    section && section.hideFromPalette === !(buildConfig.blockAuthoring.sourceSections ?? false),
     'Source section palette visibility must match the build configuration.',
   );
   assert.equal(section.blockType, 'command');

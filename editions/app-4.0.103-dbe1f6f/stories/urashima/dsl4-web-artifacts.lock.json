@@ -1,0 +1,82 @@
+{
+  "enabled": true,
+  "publicPath": "web-4.0/",
+  "input": {
+    "profile": "dsl4-offline",
+    "path": "urashima-4.0.sb3",
+    "size": 11213095,
+    "sha256": "9764dcd4d4daa10d007e3805d1ea70ada0fa8d29f517cd957c550c72561ef70b"
+  },
+  "output": {
+    "path": "web-4.0/index.html",
+    "contentType": "text/html",
+    "size": 20476032,
+    "sha256": "3b151e80fe5b0f04dd3feea99b17398afccbae54132635b67e03afef3fd3158f"
+  },
+  "packager": {
+    "package": "@turbowarp/packager",
+    "version": "3.13.0",
+    "options": {
+      "target": "html",
+      "autoplay": true,
+      "app": {
+        "windowTitle": "浦島太郎 DSL 4.0 | TurboWarp紙芝居"
+      },
+      "cloudVariables": {
+        "mode": "disabled"
+      },
+      "bakeExtensions": true,
+      "packagedRuntime": false
+    },
+    "projectExtensions": [
+      {
+        "id": "kubohiroyakamishibai4",
+        "source": "input-sb3-data-url",
+        "sha256": "7d512442999beb289cec3b31525d2a9e0c95c08fbf66353b7b755fc80b612a75"
+      }
+    ],
+    "scratchRender": {
+      "repository": "kubohiroya/scratch-render",
+      "commit": "1fa6cc7d23e12aabf8db16e8e3ce400538f44165",
+      "upstreamPullRequest": 21,
+      "readbackContext": "willReadFrequently"
+    }
+  },
+  "scriptMode": "embedded",
+  "assets": "embedded",
+  "audioUnlock": {
+    "enabled": true,
+    "events": [
+      "pointerdown",
+      "pointerup",
+      "touchend",
+      "mousedown",
+      "click",
+      "keydown"
+    ],
+    "lifecycleEvents": [
+      "visibilitychange",
+      "pageshow"
+    ],
+    "verification": {
+      "strategy": "state-and-clock",
+      "clockCheckDelayMs": 250,
+      "primesOutput": true
+    }
+  },
+  "allowedOnlineDependencies": [],
+  "runtimeCapabilities": [
+    {
+      "capability": "camera",
+      "purpose": "Teachable Machine拡張によるポーズ認識"
+    },
+    {
+      "capability": "audio",
+      "purpose": "組み込み済み音声の再生"
+    }
+  ],
+  "reproducibility": {
+    "runs": 2,
+    "identical": true
+  }
+}

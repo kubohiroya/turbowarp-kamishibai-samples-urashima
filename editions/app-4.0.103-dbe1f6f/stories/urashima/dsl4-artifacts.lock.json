@@ -1,0 +1,56 @@
+{
+  "formatVersion": 1,
+  "runtime": {
+    "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
+    "version": "4.0.103",
+    "commit": "e1e52ccecc01517f360cdbc9a01533f6500cfe50",
+    "basePath": "app-base/kamishibai-4.0.103.sb3",
+    "baseSourceIdentity": "sha256:c53b2a829071065f849c5d522b78a2c3eabbed3b2e3dc1faad47d06c0107d519",
+    "baseSize": 1784800,
+    "baseSha256": "35ae0f537f3eb057295fed65164b4746a0429f8148a0646e50c5cfcab863fd8a"
+  },
+  "blockAuthoring": {
+    "sourceSections": true,
+    "repository": "https://github.com/kubohiroya/turbowarp-kamishibai-app",
+    "commit": "e1e52ccecc01517f360cdbc9a01533f6500cfe50"
+  },
+  "sb3Toolchain": {
+    "package": "@kubohiroya/sb3-toolchain",
+    "version": "0.35.3"
+  },
+  "source": {
+    "path": "urashima.k4.yml",
+    "size": 8855,
+    "sha256": "a6eebf62ee5fd31eedb6c4e29f2460d02c7b14f5d45782a3ba85e394a33cade0",
+    "assetCount": 51,
+    "remoteAssetCount": 3
+  },
+  "output": {
+    "path": "urashima-4.0.sb3",
+    "size": 11213095,
+    "sha256": "9764dcd4d4daa10d007e3805d1ea70ada0fa8d29f517cd957c550c72561ef70b",
+    "archiveEntryCount": 8,
+    "targetNames": [
+      "Stage",
+      "Urashima",
+      "Turtle",
+      "Princess",
+      "Fish",
+      "Narration"
+    ]
+  },
+  "blocksOutput": {
+    "path": "urashima-blocks-4.0.sb3",
+    "size": 10458864,
+    "sha256": "f61dcad7656df9a3c9c3d855613aeb6fcaba436d77ac77d792d78f077404264e",
+    "archiveEntryCount": 49,
+    "targetNames": [
+      "Stage",
+      "Urashima",
+      "Turtle",
+      "Princess",
+      "Fish",
+      "Narration"
+    ]
+  }
+}

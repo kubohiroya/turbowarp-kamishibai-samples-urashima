@@ -4,14 +4,14 @@
   "input": {
     "profile": "dsl4-offline",
     "path": "urashima-4.0.sb3",
-    "size": 11224209,
-    "sha256": "f59419989a349d670db6c5e3eacfc88c734a27753ccc562ded445b8716fccaa4"
+    "size": 11224231,
+    "sha256": "c71bf79a7c559189ba3f05c17eee7fe92cfe2c1800a8e55fab1b037ccd564d2d"
   },
   "output": {
     "path": "web-4.0/index.html",
     "contentType": "text/html",
-    "size": 20524345,
-    "sha256": "191c2ee2fce2e9e7462d3c053a5154b50385fe854fd680bb1214e4c58c1299c0"
+    "size": 20524330,
+    "sha256": "121bfd84eefe3a908768eb1863e5a20edecde49adccc132dbd5e2e224cca3831"
   },
   "packager": {
     "package": "@turbowarp/packager",
@@ -64,7 +64,12 @@
       "primesOutput": true
     }
   },
-  "allowedOnlineDependencies": [],
+  "allowedOnlineDependencies": [
+    {
+      "urlPrefix": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/latest/pose-models/",
+      "purpose": "台本で指定するポーズ認識モデル3組"
+    }
+  ],
   "runtimeCapabilities": [
     {
       "capability": "camera",

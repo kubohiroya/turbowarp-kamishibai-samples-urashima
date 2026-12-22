@@ -20,15 +20,15 @@
   },
   "source": {
     "path": "urashima.k4.yml",
-    "size": 8855,
-    "sha256": "a6eebf62ee5fd31eedb6c4e29f2460d02c7b14f5d45782a3ba85e394a33cade0",
+    "size": 8852,
+    "sha256": "eb158d6d6d9c31e1edafd9492ec7e095a6fa7247571154a706f6601509cc554a",
     "assetCount": 51,
     "remoteAssetCount": 3
   },
   "output": {
     "path": "urashima-4.0.sb3",
-    "size": 11224209,
-    "sha256": "f59419989a349d670db6c5e3eacfc88c734a27753ccc562ded445b8716fccaa4",
+    "size": 11224231,
+    "sha256": "c71bf79a7c559189ba3f05c17eee7fe92cfe2c1800a8e55fab1b037ccd564d2d",
     "archiveEntryCount": 8,
     "targetNames": [
       "Stage",
@@ -41,8 +41,8 @@
   },
   "blocksOutput": {
     "path": "urashima-blocks-4.0.sb3",
-    "size": 10467448,
-    "sha256": "78580adafd13bdd57255e844d7530b38fbb429594a939aefcb72b4f1785954ee",
+    "size": 10467449,
+    "sha256": "59b75cc72bee638675534bd9ef2e879759be1213f54a1385a934125ecaf936f2",
     "archiveEntryCount": 49,
     "targetNames": [
       "Stage",

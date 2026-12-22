@@ -37,7 +37,12 @@
           }
         }
       },
-      "allowedOnlineDependencies": [],
+      "allowedOnlineDependencies": [
+        {
+          "urlPrefix": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/latest/pose-models/",
+          "purpose": "台本で指定するポーズ認識モデル3組"
+        }
+      ],
       "runtimeCapabilities": [
         {
           "capability": "camera",

@@ -19,10 +19,11 @@ import {readDsl4StoryConfig} from './story-config.ts';
 import {buildEditableBlockSource} from './build-dsl4-block-source.ts';
 import {resolveBlockAuthoringBuilder} from './block-authoring-builder.ts';
 import {extensionSaveCapabilities, readBlockProjectExtensions} from './block-project-extensions.ts';
-import type {Dsl4ArtifactLock, Dsl4Story} from './dsl4.ts';
+import type {Dsl4ArtifactLock, Dsl4PoseModelRecord, Dsl4Story} from './dsl4.ts';
 import type {ScratchProject} from './scratch.ts';
 import {verifyStructuredBlockSource} from './verify-structured-block-source.ts';
 import type {Dsl4Limits} from './story-config.ts';
+import {assertPoseSources} from './pose-models.ts';
 import {ensureUrashimaDsl4Inputs} from './update-urashima-dsl4-inputs.ts';
 import {assertSameBytes} from './same-bytes.ts';
 import {arrangeSb3} from './arrange-sb3.ts';
@@ -87,7 +88,7 @@ async function writeAtomically(outputPath: string, contents: Uint8Array): Promis
   await rename(temporaryPath, outputPath);
 }
 
-function inspectStory(source: string): {assetCount: number; remoteAssetCount: number} {
+function inspectStory(source: string, models: Dsl4PoseModelRecord[]): {assetCount: number; remoteAssetCount: number} {
   const document = parse(source, {uniqueKeys: true}) as Dsl4Story;
   const assets = Object.values(document.assets ?? {});
   assert(assets.length > 0, 'urashima.k4.yml must declare assets.');
@@ -98,14 +99,8 @@ function inspectStory(source: string): {assetCount: number; remoteAssetCount: nu
   const remoteAssets = assets.filter(
     (asset) => asset.delivery === 'remote' || asset.source !== undefined,
   );
-  /**
-   * The three Teachable Machine pose models are named by address; everything else is carried in
-   * the SB3. The models' weights were 17.7 MB of a 28 MB file, so embedding them made the work's
-   * script and blocks less than a thousandth of what a player downloads. The bytes still live in
-   * stories/urashima/pose-models and are published with the story directory, which is what the
-   * addresses point at; scripts/verify-urashima-dsl4.ts checks that pairing and refuses any other
-   * host.
-   */
+  // Keep the 17.7 MB of weights outside the SB3, at the work's stable URLs.
+  assertPoseSources(document, models);
   assert.equal(remoteAssets.length, 3, 'Only the three pose models may be named by address.');
   assert(
     remoteAssets.every((asset) => asset.kind === 'recognitionModel' && asset.file === undefined),
@@ -239,7 +234,7 @@ export async function buildUrashimaDsl4({
   const config = await readDsl4StoryConfig(storyDirectory);
   const blockAuthoring = await resolveBlockAuthoringBuilder();
   assert.equal(config.formatVersion, 1);
-  await ensureUrashimaDsl4Inputs();
+  const {lock} = await ensureUrashimaDsl4Inputs();
 
   const runtimeCommit = commandResult('git', ['rev-parse', 'HEAD'], {cwd: kamishibaiRoot});
   assert.equal(
@@ -259,7 +254,7 @@ export async function buildUrashimaDsl4({
 
   const sourcePath = path.join(storyDirectory, 'urashima.k4.yml');
   const sourceBytes = await readFile(sourcePath);
-  const story = inspectStory(sourceBytes.toString('utf8'));
+  const story = inspectStory(sourceBytes.toString('utf8'), lock.poseModels);
   const outputPath = path.join(urashimaReleaseDirectory, config.output);
   const temporaryDirectory = await mkdtemp(path.join(tmpdir(), 'urashima-dsl4-'));
   try {

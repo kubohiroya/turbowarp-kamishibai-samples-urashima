@@ -232,19 +232,19 @@ assets:
     kind: recognitionModel
     delivery: remote
     source:
-      url: https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/urashima/pose-models/1and2/
+      url: https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/latest/pose-models/1and2/
     loading: lazy
   PoseModel2:
     kind: recognitionModel
     delivery: remote
     source:
-      url: https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/urashima/pose-models/3and4/
+      url: https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/latest/pose-models/3and4/
     loading: lazy
   PoseModel3:
     kind: recognitionModel
     delivery: remote
     source:
-      url: https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/urashima/pose-models/6and7/
+      url: https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/latest/pose-models/6and7/
     loading: lazy
 actors:
   Urashima: Urashima-walk-1

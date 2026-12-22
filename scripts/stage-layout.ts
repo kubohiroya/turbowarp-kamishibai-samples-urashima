@@ -7,6 +7,10 @@
  * committed beside the story as `<output>.stage-layout.json`. Verification applies that committed
  * layout to the rebuilt SB3, which keeps the rebuilt bytes comparable on any machine without a
  * browser. Only the coordinates of the Stage's top-level scripts and comments are changed.
+ *
+ * The clean-up knows nothing about the 「紙芝居の設定」 hat of a document, so after it the script of
+ * each document is put beside its settings by the App's rule (`settings-hat-layout.ts`), using the
+ * sizes the editor drew.
  */
 import assert from 'node:assert/strict';
 import {mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
@@ -17,6 +21,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
 
 import {arrangeSb3} from './arrange-sb3.ts';
+import {placeSettingsHats, type Size} from './settings-hat-layout.ts';
 import type {ScratchProject} from './scratch.ts';
 
 // The same fixed timestamp as the SB3 toolchain's deterministic archives (local 1980-01-01).
@@ -30,7 +35,8 @@ type Point = {x: number; y: number};
 export interface StageLayout {
   formatVersion: 1;
   /** What produced the positions, so a reader knows they are not hand-written. */
-  generator: 'TurboWarp Plus editor workspace.cleanUp()';
+  generator: 'TurboWarp Plus editor workspace.cleanUp()' |
+    'TurboWarp Plus editor workspace.cleanUp() and the App settings-hat placement';
   scripts: Record<string, Point>;
   comments: Record<string, Point>;
 }
@@ -105,24 +111,41 @@ export async function measureStageLayout(bytes: Uint8Array, label: string): Prom
       const workspace = window.ScratchBlocks.getMainWorkspace();
       const stage = window.vm.runtime.getTargetForStage();
       const scripts: Record<string, {x: number; y: number}> = {};
+      const sizes: Record<string, {width: number; height: number}> = {};
       for (const id of stage.blocks.getScripts()) {
-        const xy = workspace.getBlockById(id).getRelativeToSurfaceXY();
+        const block = workspace.getBlockById(id);
+        const xy = block.getRelativeToSurfaceXY();
         const recorded = stage.blocks.getBlock(id);
         if (recorded.x !== xy.x || recorded.y !== xy.y) throw new Error(`The VM did not record the move of ${id}.`);
         scripts[id] = {x: xy.x, y: xy.y};
+        const {width, height} = block.getHeightWidth();
+        sizes[id] = {width, height};
       }
       const comments: Record<string, {x: number; y: number}> = {};
       for (const [id, comment] of Object.entries(stage.comments as Record<string, {x: number; y: number}>)) {
         comments[id] = {x: comment.x, y: comment.y};
       }
-      return {scripts, comments};
+      return {scripts, comments, sizes};
     });
+    const blocks = stageOf(project).blocks;
+    const placed = placeSettingsHats(
+      blocks,
+      (id) => ({...measured.sizes[id]!}) as Size,
+      (id) => measured.scripts[id]!,
+    );
+    if (placed) {
+      assert.equal(Object.keys(measured.comments).length, 0,
+        `${label}: moving Stage comments with their scripts is not supported.`);
+      Object.assign(measured.scripts, placed);
+    }
     const round = (points: Record<string, Point>) => Object.fromEntries(Object.entries(points)
       .sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0)
       .map(([id, {x, y}]) => [id, {x: Math.round(x), y: Math.round(y)}]));
     return {
       formatVersion: 1,
-      generator: 'TurboWarp Plus editor workspace.cleanUp()',
+      generator: placed
+        ? 'TurboWarp Plus editor workspace.cleanUp() and the App settings-hat placement'
+        : 'TurboWarp Plus editor workspace.cleanUp()',
       scripts: round(measured.scripts),
       comments: round(measured.comments),
     };

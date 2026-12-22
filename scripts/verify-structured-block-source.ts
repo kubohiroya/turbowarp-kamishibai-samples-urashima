@@ -224,7 +224,22 @@ export function verifyStructuredBlockSource(
   const configHats = Object.entries(blocks).filter(
     ([, block]) => block.opcode === `${authoringPrefix}kamishibaiConfig`,
   );
+  // Since App 4.0.119 the settings and actors of each document stay under its own
+  // 「紙芝居の設定」 hat (`embeddedYamlConfig`), and the script hat keeps the rest.
+  const settingsHatOf = (document: unknown): [string, ScratchBlock] | undefined => {
+    const found = Object.entries(blocks).filter(([, block]) =>
+      block.opcode === `${runtimePrefix}embeddedYamlConfig` && block.fields?.DOCUMENT?.[0] === document);
+    assert(found.length <= 1, 'A document must have at most one settings hat.');
+    for (const [, settings] of found) {
+      assert.equal(settings.topLevel, true);
+      assert.equal(settings.parent, null);
+    }
+    return found[0];
+  };
+  const rootSettingsHat = explicitRoot ? settingsHatOf(explicitRoot.fields?.DOCUMENT?.[0]) : undefined;
+  const settingsHats = rootSettingsHat ? [rootSettingsHat] : [];
   const usesConfigHat = !explicitRoot && (info?.blocks?.some((block) => block.opcode === 'kamishibaiConfig') ?? false);
+  const usesSettingsHat = settingsHats.length > 0;
   if (usesConfigHat) {
     assert.equal(
       configHats.length,
@@ -254,7 +269,12 @@ export function verifyStructuredBlockSource(
     return block;
   }
 
-  function declarations(parent: string, id: string | null | undefined, config = false) {
+  function declarations(
+    parent: string,
+    id: string | null | undefined,
+    config = false,
+    settings = false,
+  ) {
     while (id) {
       const block = connected(id, parent);
       if (block.opcode === runtimePrefix + 'yamlLineComment') {
@@ -264,7 +284,7 @@ export function verifyStructuredBlockSource(
       }
       if (block.opcode === runtimePrefix + 'embeddedYamlInclude' ||
           block.opcode === authoringPrefix + 'includeBlocks') {
-        assert(!config, 'Includes must stay in a story document.');
+        assert(!config || settings, 'Includes must stay in a story document.');
         const [moduleId, module] = Object.entries(blocks).find(([, candidate]) =>
           explicitRoot
             ? candidate.opcode === runtimePrefix + 'embeddedYaml' &&
@@ -276,6 +296,11 @@ export function verifyStructuredBlockSource(
         assert(!visited.has(moduleId), 'Each scene document must be included once.');
         visited.add(moduleId);
         declarations(moduleId, module.next);
+        const moduleSettings = explicitRoot ? settingsHatOf(module.fields?.DOCUMENT?.[0]) : undefined;
+        if (moduleSettings) {
+          visited.add(moduleSettings[0]);
+          declarations(moduleSettings[0], moduleSettings[1].next, true, true);
+        }
       } else if (block.opcode === `${authoringPrefix}scene`) {
         assert(!config, 'Scenes must stay under the root script hat.');
         const sceneId = block.inputs?.SCENE?.[1]?.[1] as string;
@@ -423,15 +448,19 @@ export function verifyStructuredBlockSource(
         const propertyConfig =
           block.opcode === `${authoringPrefix}property` &&
           configSourceKeys.includes(JSON.parse(block.inputs?.PATH?.[1]?.[1] ?? 'null')?.[0]);
-        if (config) {
+        if (settings) {
+          // A settings hat holds the settings together with the actors and constants.
+        } else if (config) {
           assert(
             dedicatedConfig || propertyConfig,
             'Config hats must contain configuration definitions.',
           );
-        } else if (usesConfigHat) {
+        } else if (usesConfigHat || usesSettingsHat) {
           assert(
             !dedicatedConfig && !propertyConfig,
-            'Configuration definitions must stay under kamishibaiConfig.',
+            usesSettingsHat
+              ? 'Configuration definitions must stay under the settings hat.'
+              : 'Configuration definitions must stay under kamishibaiConfig.',
           );
         }
       }
@@ -442,6 +471,10 @@ export function verifyStructuredBlockSource(
   for (const [id, config] of configHats) {
     visited.add(id);
     declarations(id, config.next, true);
+  }
+  for (const [id, settings] of settingsHats) {
+    visited.add(id);
+    declarations(id, settings.next, true, true);
   }
   declarations(hatId, hat.next);
   for (const [id, block] of Object.entries(blocks)) {

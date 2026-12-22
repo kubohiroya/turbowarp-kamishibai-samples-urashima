@@ -1,15 +1,15 @@
 {
   "formatVersion": 1,
   "repository": "kubohiroya/turbowarp-kamishibai-app",
-  "version": "4.0.116",
-  "tag": "v4.0.116",
-  "commit": "764d451cb67affab84d6eefe1eba621107834124",
-  "publishedAt": "2026-12-21T08:51:49Z",
-  "sourceIdentity": "sha256:ebd8593863f94110b7edfea9b69db95125a0bb0d97d0141917228394ec6e9e5b",
+  "version": "4.0.124",
+  "tag": "v4.0.124",
+  "commit": "2448902574daa601cb199a384a94fc3738674f4b",
+  "publishedAt": "2026-12-22T13:35:30Z",
+  "sourceIdentity": "sha256:89ef86e71faba3c82342427c5c193ec53f12ccbf86f2df92eb11b4d3f5fcd86a",
   "artifact": {
-    "filename": "kamishibai-4.0.116.sb3",
-    "sha256": "05d0c97b3e7e7f9dc2b8e36fdc398627fa1c48b7bde1aac6ea2c1301b161bfe5",
-    "size": 1798073,
-    "url": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.116/kamishibai-4.0.116.sb3"
+    "filename": "kamishibai-4.0.124.sb3",
+    "sha256": "b10bc849b7f7c385a184e1eebc3ce777e1de787803cd106f836cb05bb681f4f6",
+    "size": 1815194,
+    "url": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.124/kamishibai-4.0.124.sb3"
   }
 }

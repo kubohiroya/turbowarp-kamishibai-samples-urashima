@@ -1,8 +1,8 @@
 {
   "formatVersion": 5,
   "sample": "urashima",
-  "updatedAt": "2026-12-13",
-  "publicUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/app-4.0.88-139aa4a/stories/urashima/",
+  "updatedAt": "2026-12-22",
+  "publicUrl": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/editions/app-4.0.116-0b1634d/stories/urashima/",
   "license": "MPL-2.0",
   "builder": {
     "package": "@kubohiroya/turbowarp-kamishibai-app",
@@ -27,8 +27,8 @@
     },
     "dsl4Script": {
       "path": "urashima.k4.yml",
-      "size": 8855,
-      "sha256": "a6eebf62ee5fd31eedb6c4e29f2460d02c7b14f5d45782a3ba85e394a33cade0"
+      "size": 8852,
+      "sha256": "eb158d6d6d9c31e1edafd9492ec7e095a6fa7247571154a706f6601509cc554a"
     },
     "assetManifest": {
       "path": "assets.lock.json",
@@ -85,14 +85,14 @@
   },
   "dsl4Offline": {
     "path": "urashima-4.0.sb3",
-    "size": 11202398,
-    "sha256": "e8aaf0751320d1457bba489c2770cfa94a8f5067a9fb8071f3da9e8a650dd1de",
+    "size": 11224231,
+    "sha256": "c71bf79a7c559189ba3f05c17eee7fe92cfe2c1800a8e55fab1b037ccd564d2d",
     "sourceAssetCount": 51,
     "embeddedFileCount": 48,
-    "runtimeCommit": "1e8ff47310dc2a336443c3a3c6b0507a8994ace1",
+    "runtimeCommit": "764d451cb67affab84d6eefe1eba621107834124",
     "sb3Toolchain": {
       "package": "@kubohiroya/sb3-toolchain",
-      "version": "0.28.0"
+      "version": "0.35.3"
     }
   },
   "dsl4Web": {
@@ -101,14 +101,14 @@
     "input": {
       "profile": "dsl4-offline",
       "path": "urashima-4.0.sb3",
-      "size": 11202398,
-      "sha256": "e8aaf0751320d1457bba489c2770cfa94a8f5067a9fb8071f3da9e8a650dd1de"
+      "size": 11224231,
+      "sha256": "c71bf79a7c559189ba3f05c17eee7fe92cfe2c1800a8e55fab1b037ccd564d2d"
     },
     "output": {
       "path": "web-4.0/index.html",
       "contentType": "text/html",
-      "size": 20423989,
-      "sha256": "07b2c33ea25a9998791f81c533efa144ed0a09e2cf86ab35f3aafdf2fb6f2281"
+      "size": 20524330,
+      "sha256": "121bfd84eefe3a908768eb1863e5a20edecde49adccc132dbd5e2e224cca3831"
     },
     "packager": {
       "package": "@turbowarp/packager",
@@ -129,7 +129,7 @@
         {
           "id": "kubohiroyakamishibai4",
           "source": "input-sb3-data-url",
-          "sha256": "2252acfd1aef790b1a2247ea7a4362eb63de7049bf7c247fbc28f18d69803a3d"
+          "sha256": "7a6d3877fec321159d880a8d4e77b80eb73e63577cbf1f8d1a86e164f000d9c8"
         }
       ],
       "scratchRender": {
@@ -161,7 +161,12 @@
         "primesOutput": true
       }
     },
-    "allowedOnlineDependencies": [],
+    "allowedOnlineDependencies": [
+      {
+        "urlPrefix": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/latest/pose-models/",
+        "purpose": "台本で指定するポーズ認識モデル3組"
+      }
+    ],
     "runtimeCapabilities": [
       {
         "capability": "camera",

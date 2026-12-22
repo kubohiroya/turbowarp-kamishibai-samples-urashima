@@ -30,7 +30,7 @@ async function json(file: string): Promise<JsonRecord | undefined> {
   }
 }
 
-async function assertArtifact(directory: string, expected: Artifact): Promise<void> {
+export async function assertArtifact(directory: string, expected: Artifact): Promise<void> {
   const bytes = await readFile(path.join(directory, expected.path));
   assert.equal(bytes.length, expected.size, `latest/${expected.path} size differs from its lock.`);
   assert.equal(createHash('sha256').update(bytes).digest('hex'), expected.sha256,
@@ -77,7 +77,7 @@ export async function assertLatestProject(latest: string, project: string): Prom
   const bundledWeb = record(generation.web);
   const web = bundledWeb ?? (lock && dsl4 ? await json(path.join(latest, 'dsl4-web-artifacts.lock.json')) : undefined);
   const webArtifact = artifact(web?.output ?? web);
-  assert(webArtifact?.path.endsWith('/index.html'), `latest/ has no Web player record for ${project}.`);
+  assert(webArtifact && webArtifact.path.endsWith('/index.html'), `latest/ has no Web player record for ${project}.`);
   const webInput = artifact(web?.input);
   assert(webInput === undefined ||
     (webInput.path === sb3.path && webInput.sha256 === sb3.sha256 && webInput.size === sb3.size),

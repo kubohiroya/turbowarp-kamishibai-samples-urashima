@@ -13,7 +13,7 @@ DSL 4.0 台本の入口は `urashima.k4.yml` です。設定とアセット定�
 | `generic` | `base/kamishibai.sb3` | 非埋め込み | 非埋め込み | 汎用の物語作成・再生用雛形 |
 | `editor` | `_urashima.sb3` | 非埋め込み | 埋め込み | 物語作成者による台本編集・動作確認 |
 | `player` | `urashima.sb3` | 埋め込み | 埋め込み | 配布・再生、Web版生成 |
-| `dsl4-offline` | `urashima-4.0.sb3` / `web-4.0/index.html` | DSL 4.0 YAML埋め込み | 画像・音声・3ポーズモデル埋め込み | DSL 4.0のSB3・Web版での実ブラウザ・実カメラ確認 |
+| `dsl4-offline` | `urashima-4.0.sb3` / `web-4.0/index.html` | DSL 4.0 YAML埋め込み | 画像・音声を埋め込み、ポーズモデル3組をオンライン取得 | DSL 4.0のSB3・Web版での実ブラウザ・実カメラ確認 |
 
 先頭の `_` は物語作成者による内部的使用をコンパクトに示し、非公開や一時ファイルを意味しません。`player` は「再生専用」ではなく「再生用」です。
 
@@ -54,11 +54,12 @@ Urashima／Turtle／Princess／Fishの18コスチュームは、元の絵柄と�
 `urashima.k4.yml`は3.2台本から変換した内容を起点とし、DSL 4.0の現行schemaへ追随させています。素材51件のうち、吹き出しに使う▼の画像を含む画像・音声48件はファイルで指定し、ポーズモデル3件はこのリポジトリのGitHub Pagesから取得します。
 
 ```bash
-pnpm validate:urashima-dsl4
-pnpm verify:urashima-dsl4
+pnpm build
 ```
 
-`verify:urashima-dsl4`は、台本と素材のロック、ポーズモデル3件の配信元とファイル、埋め込み台本、素材51件と収録ファイル48件、スプライト、ポーズラベル、SB3ハッシュを確認します。最終SB3を`sb3-toolchain`へ再インポートし、同じバイト列に再構築できることも確認します。DSL 3.2のSB3・Web版は`source.txt`と`urashima.txt`から生成します。
+ビルドは台本の各モデルを `dsl4-inputs.lock.json` と照合します。作品サイトの `/latest/pose-models/` に置く各組の model.json、metadata.json、weightsManifest が指す重みをサイズと SHA-256 で検証します。配布用の再生・ブロック台本の両SB3とWeb版の埋め込みプロジェクトも検査します。既存の配布物が参照するため、モデルを更新する場合は元のパスに以前の内容を残してください。
+
+DSL 3.2のSB3・Web版は`source.txt`と`urashima.txt`から生成します。
 
 ## DSL 4.0 SB3の生成
 
@@ -72,7 +73,7 @@ pnpm update:urashima-dsl4
 
 1. `dsl4-inputs.lock.json`に固定したポーズモデルを必要時だけ取得し、Stars／TextPlaceholderを3.2 generic baseから検証付きで抽出する。
 2. 4.0 generic baseを`sb3-toolchain`へimportし、`project-assets-dsl4.yml`でUrashima／Turtle／Princess／Fish／Narration targetを追加して決定的再構築する。
-3. TurboWarp-Kamishibai CLIの`build-dsl4`で台本、画像、音声、ポーズモデルをbundled runtime componentへ埋め込む。
+3. TurboWarp-Kamishibai CLIの`build-dsl4`で台本、画像、音声、ポーズモデルのURLをbundled runtime componentへ埋め込む。
 4. 生成途中のSB3をもう一度`sb3-toolchain`へimportし、最終`urashima-4.0.sb3`を決定的再構築する。
 5. 完成したSB3をTurboWarp Packager 3.13.0へ渡し、二度の生成結果が一致することを確認してWeb版ロックを更新する。
 
@@ -82,7 +83,7 @@ SB3本体はGitに含めず、GitHub Releaseの資産として`sb3-assets.json`�
 
 Plus Editor向けの `urashima-blocks-4.0.sb3` は、最終工程で拡張のJSをZIP内の独立ファイルに格納します。Plus Manifestに `embedded-file` とSHA-256を記録します。標準TurboWarp Packagerに渡す `urashima-4.0.sb3` は、拡張を `project.json` のdata URLとして保持します。
 
-手作業でSB3のZIPや`project.json`を書き換える経路は使いません。通常の`pnpm build`も同じビルダーを呼び出して、空の`dist/`へ`urashima-4.0.sb3`と`web-4.0/index.html`を自動生成し、チェックイン済みロックと一致することを検証します。通常の再生成はすでに取得済みのローカルモデルだけで完了し、完成したSB3の実行時にはモデル配布元へのネットワーク接続を必要としません。カメラを使うポーズ認識にはブラウザのカメラ権限が必要です。
+手作業でSB3のZIPや`project.json`を書き換える経路は使いません。通常の`pnpm build`も同じビルダーを呼び出して、空の`dist/`へ`urashima-4.0.sb3`と`web-4.0/index.html`を自動生成し、チェックイン済みロックと一致することを検証します。通常の再生成はすでに取得済みのローカルモデルだけで完了し、再生時にはポーズモデルの取得にネットワーク接続が必要です。カメラを使うポーズ認識にはブラウザのカメラ権限が必要です。
 
 DSL 4.0 Web版だけを一時停止するときは、`sample.config.json`の`dsl4.web.enabled`を`false`にして再ビルドします。Web HTMLは生成されず、作品一覧と詳細画面は「準備中」表示へ戻ります。`dsl4-web-artifacts.lock.json`は保持されるため、`true`へ戻すと同じ成果物を再検証して公開できます。
 

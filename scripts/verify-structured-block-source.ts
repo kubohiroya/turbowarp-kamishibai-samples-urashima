@@ -478,6 +478,11 @@ export function verifyStructuredBlockSource(
   }
   declarations(hatId, hat.next);
   for (const [id, block] of Object.entries(blocks)) {
+    if (block.opcode === `${runtimePrefix}embeddedYamlConfig`) {
+      assert(visited.has(id), `Settings hat ${id} must belong to a connected document.`);
+    }
+  }
+  for (const [id, block] of Object.entries(blocks)) {
     if (configDefinitionOpcodes.some((opcode) => block.opcode === authoringPrefix + opcode)) {
       assert(visited.has(id), `Configuration definition ${id} must stay connected.`);
     }

@@ -2,7 +2,7 @@
 
 浦島太郎の元台本、画像・音声、ポーズモデル、アセットロック、生成設定を管理します。3.2成果物に加え、DSL 4.0の台本・画像・音声・実行基盤を一つにした`urashima-4.0.sb3`を提供します。Teachable Machine Poseモデル3組はSB3へ埋め込まず、このリポジトリのGitHub Pagesから再生時に読み込みます。
 
-DSL 4.0 台本の入口は `urashima.k4.yml` です。設定とアセット定義は入口に置き、各シーンは同じフォルダーの `.k4.yml` に分けています。入口の `include` の順番でシーンを読み込みます。編集用SB3では、入口の文書から各シーン文書を `embedded YAML include` ブロックで参照します。
+DSL 4.0 台本の入口は `urashima.k4.yml` です。設定は入口に置き、アセット定義（`assets-*.k4.yml`）と各シーンは同じフォルダーの `.k4.yml` に分けています。入口の `include` の順番でシーンを読み込みます。ブロック表示では、入口の文書から各シーン文書を `embedded YAML include` ブロックで参照します。
 
 吹き出しの文字送り中に舞台をクリック・タップするか Enter を押すと、全文が表示されます。文末の▼が点滅したら、同じ操作で次へ進めます。操作しない場合は、設定された表示時間が経つと上演が進みます。
 
@@ -31,14 +31,14 @@ DSL 4.0 台本の入口は `urashima.k4.yml` です。設定とアセット定�
 - `pose-models/`: Teachable Machine Poseモデル3組（各3ファイル）。SB3へ埋め込まず、作品ディレクトリごとGitHub Pagesへ公開し、`urashima.k4.yml`から`delivery: remote`で参照します。重みだけで17.7MBあり、埋め込むとSB3が28MBになっていました
 - `assets.lock.json`: 組み込み対象44件の名前、target、Scratchメタデータ、サイズ、SHA-256
 - `dsl4-inputs.lock.json`: DSL 4.0で追加するStars／TextPlaceholderと3ポーズモデルの取得元、サイズ、SHA-256
-- `project-assets-dsl4.yml`: DSL 4.0 actor IDと同名の物理Scratch target 5件を作る`sb3-toolchain --project-assets`入力
+- `project-assets-dsl4.yml`: DSL 4.0 actor IDと同名の物理Scratch target 5件と、画像・音声46件（コスチューム・背景・音）を作品に入れる`sb3-toolchain --project-assets`入力
 - `project.source.json`: `urashima.k4.yml`を選ぶ固定cache identity付きDSL 4.0 source manifest
 - `sample.config.json`の`dsl4`: 作品固有の出力名・入力上限・Web公開設定。app依存はrootの`app-release.json`から取得
-- `dsl4-artifacts.lock.json`: `urashima-4.0.sb3`と`urashima-blocks-4.0.sb3`の入力・出力ハッシュとtarget構成
-- `urashima-blocks-4.0.sb3`: 10場面・174命令を個別のTurboWarpブロックとして持ち、編集・再生できるSB3。各場面の中で背景・表示・待機・台詞・移動・ポーズを編集できます。
-  Stageの独立した`embedded YAML root [4.0] [urashima.k4.yml]`が開始文書を指定し、本文は同じ名前の通常の`embedded YAML`ハットに置きます。空名によるルート推測は使いません。
-  編集後に開始し直すと変更が反映されます。file素材の実体は対応するアセットバンドルとして同梱します。`pnpm verify`は、ここから書き戻したYAMLが`urashima.k4.yml`と同じ意味であることを
-  canonical形で確認します。場面順・命令順・ブロックの接続も検査し、YAML全文を1個の文字列ブロックへ入れる旧形式は拒否します
+- `dsl4-artifacts.lock.json`: `urashima-4.0.sb3`の入力・出力ハッシュとtarget構成（`blocksOutput`は同じ内容の旧URL用ファイル）
+- `urashima-4.0.sb3`: YAMLの全文書をそのまま埋め込み、台本ブロックとして表示するSB3。10場面・174命令をブロックで編集でき、同じ文書をYAMLとしても表示・編集できます。
+  Stageの独立した`embedded YAML root [4.0] [urashima.k4.yml]`が開始文書を指定し、本文は同じ名前の通常の`embedded YAML`ハットに置きます。
+  生成のたびに、ブロックから読み戻した16文書が正本のYAMLとバイト単位で一致することを確認します。場面順・命令順・ブロックの接続も検査します
+- `urashima-blocks-4.0.sb3`: 以前のブロック台本版のURLを残すための、`urashima-4.0.sb3`と同じバイト列のファイル
 - `dsl4-web-artifacts.lock.json`: `web-4.0/index.html`の入力・出力ハッシュとPackager設定
 - `sample.config.json`: ベース、ビルダー、プロファイル、出力名、既定OFFのWeb生成機能を浦島太郎で有効にする設定
 - `artifacts.lock.json`: `_urashima` / `urashima` / `web/index.html` の再現可能な出力ハッシュ
@@ -51,13 +51,13 @@ Urashima／Turtle／Princess／Fishの18コスチュームは、元の絵柄と�
 
 ## DSL 4.0 YAMLへの変換
 
-`urashima.k4.yml`は3.2台本から変換した内容を起点とし、DSL 4.0の現行schemaへ追随させています。素材51件のうち、吹き出しに使う▼の画像を含む画像・音声48件はファイルで指定し、ポーズモデル3件はこのリポジトリのGitHub Pagesから取得します。
+`urashima.k4.yml`は3.2台本から変換した内容を起点とし、DSL 4.0の現行schemaへ追随させています。素材51件のうち、画像・音声46件は作品のコスチューム・背景・音を名前で参照し、吹き出しに使う▼の画像2件はファイルで指定し、ポーズモデル3件はこのリポジトリのGitHub Pagesから取得します。
 
 ```bash
 pnpm build
 ```
 
-ビルドは台本の各モデルを `dsl4-inputs.lock.json` と照合します。作品サイトの `/latest/pose-models/` に置く各組の model.json、metadata.json、weightsManifest が指す重みをサイズと SHA-256 で検証します。配布用の再生・ブロック台本の両SB3とWeb版の埋め込みプロジェクトも検査します。既存の配布物が参照するため、モデルを更新する場合は元のパスに以前の内容を残してください。
+ビルドは台本の各モデルを `dsl4-inputs.lock.json` と照合します。作品サイトの `/latest/pose-models/` に置く各組の model.json、metadata.json、weightsManifest が指す重みをサイズと SHA-256 で検証します。配布用のSB3とWeb版の埋め込みプロジェクトも検査します。既存の配布物が参照するため、モデルを更新する場合は元のパスに以前の内容を残してください。
 
 DSL 3.2のSB3・Web版は`source.txt`と`urashima.txt`から生成します。
 
@@ -69,19 +69,17 @@ rootの`app-release.json`に記録したTurboWarp-Kamishibai commitを、既定�
 pnpm update:urashima-dsl4
 ```
 
-このコマンドが、浦島太郎のDSL 4.0 SB3（`urashima-4.0.sb3`・`urashima-blocks-4.0.sb3`）、`dsl4-artifacts.lock.json`、Web版の`dsl4-web-artifacts.lock.json`を更新する正規経路です。`sb3-toolchain`などの依存を上げたときも、このコマンドでロックを更新します。処理は次の順で行います。
+このコマンドが、浦島太郎のDSL 4.0 SB3（`urashima-4.0.sb3`と、同じ内容の`urashima-blocks-4.0.sb3`）、`dsl4-artifacts.lock.json`、Web版の`dsl4-web-artifacts.lock.json`を更新する正規経路です。`sb3-toolchain`などの依存を上げたときも、このコマンドでロックを更新します。処理は次の順で行います。
 
 1. `dsl4-inputs.lock.json`に固定したポーズモデルを必要時だけ取得し、Stars／TextPlaceholderを3.2 generic baseから検証付きで抽出する。
-2. 4.0 generic baseを`sb3-toolchain`へimportし、`project-assets-dsl4.yml`でUrashima／Turtle／Princess／Fish／Narration targetを追加して決定的再構築する。
+2. 4.0 generic baseを`sb3-toolchain`へimportし、`project-assets-dsl4.yml`でUrashima／Turtle／Princess／Fish／Narration targetと画像・音声を追加して決定的再構築する。
 3. TurboWarp-Kamishibai CLIの`build-dsl4`で台本、画像、音声、ポーズモデルのURLをbundled runtime componentへ埋め込む。
-4. 生成途中のSB3をもう一度`sb3-toolchain`へimportし、最終`urashima-4.0.sb3`を決定的再構築する。
+4. Appの一括変換で全文書を台本ブロックの表示にし、編集用ランタイムを入れて`sb3-toolchain`で決定的に再構築する。スクリプトの配置を適用し、YAMLとブロックの往復一致を検査して`urashima-4.0.sb3`とする。
 5. 完成したSB3をTurboWarp Packager 3.13.0へ渡し、二度の生成結果が一致することを確認してWeb版ロックを更新する。
 
 SB3本体はGitに含めず、GitHub Releaseの資産として`sb3-assets.json`に記録します。更新後は`pnpm sb3:status`で記録との差を確認し、SB3のバイト列が変わったときだけ`pnpm sb3:publish`で新しいReleaseへ載せて`sb3-assets.json`をコミットします。
 
-台本ブロックSB3は、同じ公開AppのCLIの生成結果を`sb3-toolchain`へimportし、編集用ラッパーが`extensions`属性を`configurable: true`として定義することを検証します。完成作品のfile素材bundleを引き継ぎ、公式`migrate-embedded-yaml`で独立root・設定文書・シーンごとの名前付き文書へ移行してから、最終SB3とlockを生成します。素材のバイト列、対象・衣装・音・変数と、場面・命令順を保持していることを検証します。
-
-Plus Editor向けの `urashima-blocks-4.0.sb3` は、最終工程で拡張のJSをZIP内の独立ファイルに格納します。Plus Manifestに `embedded-file` とSHA-256を記録します。標準TurboWarp Packagerに渡す `urashima-4.0.sb3` は、拡張を `project.json` のdata URLとして保持します。
+拡張は `project.json` のdata URLとして保持するので、標準のTurboWarp Packagerにもそのまま渡せます。
 
 手作業でSB3のZIPや`project.json`を書き換える経路は使いません。通常の`pnpm build`も同じビルダーを呼び出して、空の`dist/`へ`urashima-4.0.sb3`と`web-4.0/index.html`を自動生成し、チェックイン済みロックと一致することを検証します。通常の再生成はすでに取得済みのローカルモデルだけで完了し、再生時にはポーズモデルの取得にネットワーク接続が必要です。カメラを使うポーズ認識にはブラウザのカメラ権限が必要です。
 
@@ -125,10 +123,9 @@ scene 7では、本体3.2系列の標準コマンド`fadeToWhite`でステージ
 
 ## ブロック台本のスクリプト構成
 
-公開ブロック台本SB3は、1本のスクリプトが長くなりすぎないよう（目安は50ブロック以下）、生成時に
-親台本の素材定義を種類ごとの文書（`assets-<種類>.k4.yml`）に分けて取り込みます。ステージには、
-設定をまとめた親台本、素材の種類ごとのスクリプト、場面ごとのスクリプトが並びます。公開している
-YAML台本（`urashima.k4.yml`）と再生用SB3は分けていません。
+1本のスクリプトが長くなりすぎないよう（目安は50ブロック以下）、素材定義を種類ごとの文書
+（`assets-<種類>.k4.yml`）に分けています。ステージには、設定をまとめた親台本、素材の種類ごとの
+スクリプト、場面ごとのスクリプトが並びます。文書の分け方はYAMLでもブロックでも同じです。
 
 ## 台本の一部をオン／オフにする
 

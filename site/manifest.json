@@ -27,8 +27,8 @@
     },
     "dsl4Script": {
       "path": "urashima.k4.yml",
-      "size": 8852,
-      "sha256": "eb158d6d6d9c31e1edafd9492ec7e095a6fa7247571154a706f6601509cc554a"
+      "size": 3006,
+      "sha256": "7c776baab6c9598ab4348c98b53f0ef7fb522de8d91f3423954eed6784573c3b"
     },
     "assetManifest": {
       "path": "assets.lock.json",
@@ -85,11 +85,11 @@
   },
   "dsl4Offline": {
     "path": "urashima-4.0.sb3",
-    "size": 11224231,
-    "sha256": "c71bf79a7c559189ba3f05c17eee7fe92cfe2c1800a8e55fab1b037ccd564d2d",
+    "size": 11122743,
+    "sha256": "e806c5d18bcb15c06e62ec348c9ee1d3d0d0bf136aca66c7d8ef1accb7a6290b",
     "sourceAssetCount": 51,
-    "embeddedFileCount": 48,
-    "runtimeCommit": "764d451cb67affab84d6eefe1eba621107834124",
+    "embeddedFileCount": 2,
+    "runtimeCommit": "2448902574daa601cb199a384a94fc3738674f4b",
     "sb3Toolchain": {
       "package": "@kubohiroya/sb3-toolchain",
       "version": "0.35.3"
@@ -101,14 +101,14 @@
     "input": {
       "profile": "dsl4-offline",
       "path": "urashima-4.0.sb3",
-      "size": 11224231,
-      "sha256": "c71bf79a7c559189ba3f05c17eee7fe92cfe2c1800a8e55fab1b037ccd564d2d"
+      "size": 11122743,
+      "sha256": "e806c5d18bcb15c06e62ec348c9ee1d3d0d0bf136aca66c7d8ef1accb7a6290b"
     },
     "output": {
       "path": "web-4.0/index.html",
       "contentType": "text/html",
-      "size": 20524330,
-      "sha256": "121bfd84eefe3a908768eb1863e5a20edecde49adccc132dbd5e2e224cca3831"
+      "size": 21450474,
+      "sha256": "f64a50f5d35307ed618856cc247464c214168e3bb8d406d0a0097b563623d8a0"
     },
     "packager": {
       "package": "@turbowarp/packager",

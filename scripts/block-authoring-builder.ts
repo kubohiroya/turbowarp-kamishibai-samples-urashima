@@ -11,13 +11,28 @@ import {urashima4Directory} from './urashima-packages.ts';
 import {appBasePath, type appRuntimeIdentity} from './app-dependency.ts';
 import {readDsl4StoryConfig} from './story-config.ts';
 
-import {assertBlockSourceRuntimeWrapper} from './build-dsl4-block-source.ts';
-
 export interface BlockAuthoringIdentity {
   repository: string;
   commit: string;
   sourceSections?: boolean;
   refreshRuntime?: boolean;
+}
+
+/** Verify the upstream wrapper permits the bundle's per-component Scratch proxy. */
+export function assertBlockSourceRuntimeWrapper(source: string): void {
+  const descriptors = source.match(
+    /Object\.defineProperty\(scoped, 'extensions', \{[^}]*\}\);/gu,
+  );
+  assert.equal(
+    descriptors?.length,
+    1,
+    'BLOCK_SOURCE_WRAPPER_DRIFT: the pinned authoring wrapper must occur exactly once.',
+  );
+  assert.match(
+    descriptors[0]!,
+    /\{(?=[^}]*\bconfigurable: true)(?=[^}]*\bvalue: extensions)[^}]*\}/u,
+    'BLOCK_SOURCE_WRAPPER_DRIFT: the upstream authoring wrapper must be configurable.',
+  );
 }
 
 /** Replace only the verified base bundle, keeping the surrounding authoring wrapper. */

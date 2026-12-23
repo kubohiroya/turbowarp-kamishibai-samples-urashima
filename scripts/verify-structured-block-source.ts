@@ -7,7 +7,7 @@ import {parse} from 'yaml';
 import sampleConfig from '../packages/turbowarp-kamishibai-samples-urashima-4/sample.config.json' with {type: 'json'};
 
 import {readBlockProjectExtensions} from './block-project-extensions.ts';
-import {assertEmbeddedYamlBlockSource} from './migrate-embedded-yaml.ts';
+import {assertEmbeddedYamlBlockSource} from './block-view.ts';
 import type {Dsl4Story} from './dsl4.ts';
 import type {ScratchBlock, ScratchProject} from './scratch.ts';
 

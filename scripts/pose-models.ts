@@ -10,6 +10,21 @@ import {urashima4Directory} from './urashima-packages.ts';
 
 const latest = 'https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/latest/';
 
+/** The declarations live in one document per kind, so read the entry and everything it includes. */
+export async function readStoryAssets(directory: string, entryFile: string): Promise<Dsl4Story> {
+  const read = async (filename: string) =>
+    parse(await readFile(path.join(directory, filename), 'utf8'), {uniqueKeys: true}) as Dsl4Story;
+  const entry = await read(entryFile);
+  const documents = [entry, ...await Promise.all([entry.include ?? []].flat().map((name) => read(name as string)))];
+  const assets: NonNullable<Dsl4Story['assets']> = {};
+  for (const document of documents)
+    for (const [id, asset] of Object.entries(document.assets ?? {})) {
+      assert(!Object.hasOwn(assets, id), `Asset ${id} is declared twice.`);
+      assets[id] = asset;
+    }
+  return {assets};
+}
+
 export function assertPoseSources(story: Dsl4Story, models: Dsl4PoseModelRecord[]): void {
   const assets = Object.entries(story.assets ?? {}).filter(([, asset]) => asset.kind === 'recognitionModel');
   assert.equal(models.length, 3);
@@ -81,7 +96,7 @@ export async function assertPosePublication(directory: string): Promise<void> {
   const {poseModels: models}: Dsl4InputsLock = JSON.parse(
     await readFile(path.join(urashima4Directory, 'dsl4-inputs.lock.json'), 'utf8'),
   );
-  assertPoseSources(parse(await readFile(path.join(directory, 'urashima.k4.yml'), 'utf8')), models);
+  assertPoseSources(await readStoryAssets(directory, 'urashima.k4.yml'), models);
   for (const model of models) await assertPublishedModel(directory, model);
   for (const file of ['urashima-4.0.sb3', 'urashima-blocks-4.0.sb3']) {
     assertProjectModels(await readFile(path.join(directory, file)), models, file);

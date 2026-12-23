@@ -1,0 +1,87 @@
+{
+  "enabled": true,
+  "publicPath": "web-4.0/",
+  "input": {
+    "profile": "dsl4-offline",
+    "path": "urashima-4.0.sb3",
+    "size": 11237942,
+    "sha256": "f92f6e722bbb922f6541236c60b2fe11ca2a720d623cf9100c2e98941571885f"
+  },
+  "output": {
+    "path": "web-4.0/index.html",
+    "contentType": "text/html",
+    "size": 20585660,
+    "sha256": "d9b392da4b4ed2b1fa02f8dd15afea79a1e348e064ebad53dd1619e7f31a8a80"
+  },
+  "packager": {
+    "package": "@turbowarp/packager",
+    "version": "3.13.0",
+    "options": {
+      "target": "html",
+      "autoplay": true,
+      "app": {
+        "windowTitle": "浦島太郎 DSL 4.0 | TurboWarp紙芝居"
+      },
+      "cloudVariables": {
+        "mode": "disabled"
+      },
+      "bakeExtensions": true,
+      "packagedRuntime": false
+    },
+    "projectExtensions": [
+      {
+        "id": "kubohiroyakamishibai4",
+        "source": "input-sb3-data-url",
+        "sha256": "fdc97d91b8ccc88a1bb65c57644e387d26aa1cfa0ff0d269d4f466d43169cce4"
+      }
+    ],
+    "scratchRender": {
+      "repository": "kubohiroya/scratch-render",
+      "commit": "1fa6cc7d23e12aabf8db16e8e3ce400538f44165",
+      "upstreamPullRequest": 21,
+      "readbackContext": "willReadFrequently"
+    }
+  },
+  "scriptMode": "embedded",
+  "assets": "embedded",
+  "audioUnlock": {
+    "enabled": true,
+    "events": [
+      "pointerdown",
+      "pointerup",
+      "touchend",
+      "mousedown",
+      "click",
+      "keydown"
+    ],
+    "lifecycleEvents": [
+      "visibilitychange",
+      "pageshow"
+    ],
+    "verification": {
+      "strategy": "state-and-clock",
+      "clockCheckDelayMs": 250,
+      "primesOutput": true
+    }
+  },
+  "allowedOnlineDependencies": [
+    {
+      "urlPrefix": "https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/latest/pose-models/",
+      "purpose": "台本で指定するポーズ認識モデル3組"
+    }
+  ],
+  "runtimeCapabilities": [
+    {
+      "capability": "camera",
+      "purpose": "Teachable Machine拡張によるポーズ認識"
+    },
+    {
+      "capability": "audio",
+      "purpose": "組み込み済み音声の再生"
+    }
+  ],
+  "reproducibility": {
+    "runs": 2,
+    "identical": true
+  }
+}

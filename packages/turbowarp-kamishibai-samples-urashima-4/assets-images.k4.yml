@@ -1,0 +1,7 @@
+assets:
+  DialogueNextA:
+    kind: image
+    file: assets/dialogue/next-a.svg
+  DialogueNextB:
+    kind: image
+    file: assets/dialogue/next-b.svg

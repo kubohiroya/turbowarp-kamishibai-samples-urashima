@@ -4,15 +4,14 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {strToU8, zipSync} from 'fflate';
-import {parse} from 'yaml';
 
 import type {Dsl4InputsLock, Dsl4Story} from './dsl4.ts';
-import {assertPoseSources, assertProjectModels, assertPublishedModel, packagedProject} from './pose-models.ts';
+import {assertPoseSources, assertProjectModels, assertPublishedModel, packagedProject, readStoryAssets} from './pose-models.ts';
 import {urashima4Directory} from './urashima-packages.ts';
 
 const read = (file: string) => readFile(path.join(urashima4Directory, file), 'utf8');
 const {poseModels}: Dsl4InputsLock = JSON.parse(await read('dsl4-inputs.lock.json'));
-const story: Dsl4Story = parse(await read('urashima.k4.yml'));
+const story: Dsl4Story = await readStoryAssets(urashima4Directory, 'urashima.k4.yml');
 const legacy = 'https://kubohiroya.github.io/turbowarp-kamishibai-samples/stories/urashima/pose-models/';
 
 test('each recognition asset must use its own locked directory on the work site', () => {

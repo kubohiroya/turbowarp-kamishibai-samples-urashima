@@ -10,7 +10,7 @@ import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
 import type {Page} from 'playwright';
 
 import {readBlockProjectExtensions} from './block-project-extensions.ts';
-import {assertEmbeddedYamlBlockSource} from './migrate-embedded-yaml.ts';
+import {assertEmbeddedYamlBlockSource} from './block-view.ts';
 import {resolveBlockAuthoringBuilder} from './block-authoring-builder.ts';
 import type {ScratchProject} from './scratch.ts';
 

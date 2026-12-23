@@ -1,6 +1,5 @@
 import {installReturnToTitle} from './install-return-to-title.ts';
 import {urashima4Directory, urashimaReleaseDirectory} from './urashima-packages.ts';
-import {composeDsl4Source, simplifyPublishedDsl4Blocks} from './simplify-published-dsl4-blocks.ts';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
@@ -10,26 +9,21 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 import {createDeterministicSb3, importSb3} from '@kubohiroya/sb3-toolchain';
-import {writeSb3ExtensionFormat} from '@kubohiroya/turbowarp-sb3-save-format/writer';
-import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
-import {parse} from 'yaml';
+import {strFromU8, unzipSync} from 'fflate';
 
 import {appBasePath} from './app-dependency.ts';
 import {readDsl4StoryConfig} from './story-config.ts';
-import {buildEditableBlockSource} from './build-dsl4-block-source.ts';
+import {assertStoryRoundTrip, showStoryAsBlocks} from './block-view.ts';
 import {resolveBlockAuthoringBuilder} from './block-authoring-builder.ts';
-import {extensionSaveCapabilities, readBlockProjectExtensions} from './block-project-extensions.ts';
 import type {Dsl4ArtifactLock, Dsl4PoseModelRecord, Dsl4Story} from './dsl4.ts';
 import type {ScratchProject} from './scratch.ts';
 import {verifyStructuredBlockSource} from './verify-structured-block-source.ts';
 import type {Dsl4Limits} from './story-config.ts';
-import {assertPoseSources} from './pose-models.ts';
+import {assertPoseSources, readStoryAssets} from './pose-models.ts';
 import {ensureUrashimaDsl4Inputs} from './update-urashima-dsl4-inputs.ts';
 import {assertSameBytes} from './same-bytes.ts';
-import {arrangeSb3} from './arrange-sb3.ts';
 import {layOutStageScripts, stageLayoutPath} from './stage-layout.ts';
 import {requireFresh} from './artifact-freshness.ts';
-import {attachConfigurationDeclarations, writeBlockSourceWithAssetModules} from './block-asset-modules.ts';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const storyDirectory = urashima4Directory;
@@ -88,10 +82,10 @@ async function writeAtomically(outputPath: string, contents: Uint8Array): Promis
   await rename(temporaryPath, outputPath);
 }
 
-function inspectStory(source: string, models: Dsl4PoseModelRecord[]): {assetCount: number; remoteAssetCount: number} {
-  const document = parse(source, {uniqueKeys: true}) as Dsl4Story;
-  const assets = Object.values(document.assets ?? {});
-  assert(assets.length > 0, 'urashima.k4.yml must declare assets.');
+function inspectStory(document: Dsl4Story, models: Dsl4PoseModelRecord[]): {assetCount: number; remoteAssetCount: number} {
+  const entries = Object.entries(document.assets ?? {});
+  const assets = entries.map(([, asset]) => asset);
+  assert(assets.length > 0, 'The story must declare assets.');
   assert(
     assets.every((asset) => typeof asset === 'object' && asset !== null && !Array.isArray(asset)),
     'Every DSL 4.0 Urashima asset must use an explicit mapping declaration.',
@@ -106,13 +100,12 @@ function inspectStory(source: string, models: Dsl4PoseModelRecord[]): {assetCoun
     remoteAssets.every((asset) => asset.kind === 'recognitionModel' && asset.file === undefined),
     'A remotely delivered Urashima asset must be a recognition model with no embedded file.',
   );
-  assert(
-    assets.every(
-      (asset) =>
-        remoteAssets.includes(asset) ||
-        (typeof asset.file === 'string' && asset.file.length > 0),
-    ),
-  );
+  for (const [id, asset] of entries) {
+    if (remoteAssets.includes(asset)) continue;
+    // Costumes, backdrops and sounds are the project's own; only an image has no Scratch slot.
+    if (asset.kind === 'image') assert(typeof asset.file === 'string' && asset.file.length > 0, id);
+    else assert(asset.file === undefined && asset.name === id, `${id} must name the project's own material.`);
+  }
   return {assetCount: assets.length, remoteAssetCount: remoteAssets.length};
 }
 
@@ -138,70 +131,18 @@ function inspectProject(sb3Bytes: Uint8Array): {
   const component =
     project.extensionStorage?.kubohiroyakamishibai4?.components?.kubohiroyakamishibairuntime4;
   assert(component, 'DSL 4.0 runtime component is missing.');
+  assert.equal(
+    component.application?.mode,
+    'story',
+    'The named document root must start the story.',
+  );
+  assert(component.source.text.length > 0, 'The canonical runtime projection must be present.');
+  verifyStructuredBlockSource(project, component.source.text, archive);
   return {
     archiveEntryCount: Object.keys(archive).length,
     embeddedFileCount: component.assets.files.length,
     targetNames: project.targets.map((target) => target.name),
   };
-}
-
-/** Inspect the final schema block view together with its canonical named source. */
-function inspectBlockProject(
-  sb3Bytes: Uint8Array,
-  sourceText: string,
-): {archiveEntryCount: number; targetNames: string[]} {
-  const archive = unzipSync(new Uint8Array(sb3Bytes));
-  const project = JSON.parse(strFromU8(archive['project.json'] as Uint8Array)) as ScratchProject;
-  const stage = project.targets.find((target) => target.name === 'Stage');
-  assert(stage, 'The block source project must keep its Stage.');
-  for (const name of ['Stage', 'Urashima', 'Turtle', 'Princess', 'Fish', 'Narration']) {
-    assert.equal(
-      project.targets.filter((target) => target.name === name).length,
-      1,
-      `The block source project must contain one ${name} target.`,
-    );
-  }
-  assert(project.extensions?.includes('kubohiroyakamishibai4'));
-  verifyStructuredBlockSource(project, sourceText, archive);
-  const component =
-    project.extensionStorage?.kubohiroyakamishibai4?.components?.kubohiroyakamishibairuntime4;
-  assert.equal(
-    component?.application?.mode,
-    'story',
-    'The named document root must start the migrated block story.',
-  );
-  assert(component?.sourceDocuments, 'The block view must retain its canonical named source.');
-  assert(component.editorViews, 'The schema block view must be recorded explicitly.');
-  assert(component.source.text.length > 0, 'The canonical runtime projection must be present.');
-  return {
-    archiveEntryCount: Object.keys(archive).length,
-    targetNames: project.targets.map((target) => target.name),
-  };
-}
-
-/** The editor uses the Plus Manifest to read verified JS files from the ZIP. */
-async function embedBlockExtensionFiles(input: Uint8Array, version: string): Promise<Buffer> {
-  const archive = unzipSync(input);
-  const project = JSON.parse(strFromU8(archive['project.json']!)) as ScratchProject;
-  const ids = project.extensions?.includes('kubohiroyakamishibaiauthoring4')
-    ? ['kubohiroyakamishibai4', 'kubohiroyakamishibaiauthoring4']
-    : ['kubohiroyakamishibai4'];
-  assert.deepEqual([...(project.extensions ?? [])].sort(), ids);
-  if (ids.length === 1) {
-    const runtime = readBlockProjectExtensions(project, archive).get(ids[0]!);
-    assert(runtime && strFromU8(runtime.bytes).includes('// Kamishibai capabilities: unified-declarations-v1'),
-      'A single extension must provide the unified declarations.');
-  }
-  const {converted} = await writeSb3ExtensionFormat(archive, project, 'embedded-file', {
-    capabilities: extensionSaveCapabilities,
-    // Runtime declarations and legacy authoring forms use the unsandboxed host APIs.
-    unsandboxed: ids,
-    // Every extension comes from the pinned App release.
-    version,
-  });
-  assert.deepEqual([...converted].sort(), ids, 'The editor must carry its pinned Kamishibai extensions.');
-  archive['project.json'] = strToU8(JSON.stringify(project));
-  return Buffer.from(zipSync(archive, {level: 6, mtime: new Date(1980, 0, 1)}));
 }
 
 async function canonicalizeSb3(inputPath: string, sourceDirectory: string): Promise<Buffer> {
@@ -254,7 +195,7 @@ export async function buildUrashimaDsl4({
 
   const sourcePath = path.join(storyDirectory, 'urashima.k4.yml');
   const sourceBytes = await readFile(sourcePath);
-  const story = inspectStory(sourceBytes.toString('utf8'), lock.poseModels);
+  const story = inspectStory(await readStoryAssets(storyDirectory, 'urashima.k4.yml'), lock.poseModels);
   const outputPath = path.join(urashimaReleaseDirectory, config.output);
   const temporaryDirectory = await mkdtemp(path.join(tmpdir(), 'urashima-dsl4-'));
   try {
@@ -301,53 +242,15 @@ export async function buildUrashimaDsl4({
       {cwd: kamishibaiRoot},
     );
 
-    const canonicalBytes = arrangeSb3(await canonicalizeSb3(
-      builtPath,
-      path.join(temporaryDirectory, 'final-source'),
-    ));
+    const blocksPath = path.join(temporaryDirectory, 'block-view.sb3');
+    await writeFile(blocksPath, await showStoryAsBlocks(await readFile(builtPath), kamishibaiRoot));
+    const canonicalBytes = await layOutStageScripts(
+      await canonicalizeSb3(blocksPath, path.join(temporaryDirectory, 'final-source')),
+      {layoutPath: stageLayoutPath(storyDirectory, config.output), writeLock},
+    );
     const project = inspectProject(canonicalBytes);
-    const blocksPath = path.join(temporaryDirectory, 'block-source.sb3');
-    // The block edition keeps each Stage script short: asset declarations get documents of their own.
-    const blockSourcePath = await writeBlockSourceWithAssetModules(
-      storyDirectory, path.basename(sourcePath), path.join(temporaryDirectory, 'block-story'),
-    );
-    commandResult(
-      process.execPath,
-      [
-        blockAuthoring.cli,
-        'author-block-dsl',
-        ...blockAuthoring.authorOptions,
-        '--input',
-        blockSourcePath,
-        '--base',
-        actorBasePath,
-        '--output',
-        blocksPath,
-        '--max-source-bytes',
-        String(limits.maxSourceBytes),
-      ],
-      {cwd: blockAuthoring.root},
-    );
-    await attachConfigurationDeclarations(blocksPath, blockAuthoring.root);
-    await simplifyPublishedDsl4Blocks(blocksPath, blockAuthoring.root, blockAuthoring.identity.sourceSections ?? false, storyDirectory);
-    await attachConfigurationDeclarations(blocksPath, blockAuthoring.root);
-    const migratedBlocks = await buildEditableBlockSource(
-      blocksPath,
-      path.join(temporaryDirectory, 'editable-block-source'),
-      canonicalBytes,
-      blockAuthoring.refreshRuntime,
-      blockAuthoring.root,
-      path.basename(sourcePath),
-    );
-    const embeddedBlocks = await embedBlockExtensionFiles(
-      migratedBlocks,
-      config.runtime.version as string,
-    );
-    const blocksBytes = await layOutStageScripts(embeddedBlocks, {
-      layoutPath: stageLayoutPath(storyDirectory, config.blocksOutput as string), writeLock,
-    });
-    const composed = await composeDsl4Source(sourceBytes.toString('utf8'), kamishibaiRoot, storyDirectory);
-    const blocksProject = inspectBlockProject(blocksBytes, composed);
+    await assertStoryRoundTrip(canonicalBytes, storyDirectory, kamishibaiRoot);
+    // The former block edition's address keeps working and serves the same bytes.
     const blocksOutputPath = path.join(urashimaReleaseDirectory, config.blocksOutput as string);
     const toolchainPackage = JSON.parse(
       await readFile(
@@ -379,15 +282,15 @@ export async function buildUrashimaDsl4({
       },
       blocksOutput: {
         path: config.blocksOutput as string,
-        size: blocksBytes.length,
-        sha256: sha256(blocksBytes),
-        archiveEntryCount: blocksProject.archiveEntryCount,
-        targetNames: blocksProject.targetNames,
+        size: canonicalBytes.length,
+        sha256: sha256(canonicalBytes),
+        archiveEntryCount: project.archiveEntryCount,
+        targetNames: project.targetNames,
       },
     };
     if (writeLock) {
       await writeAtomically(outputPath, canonicalBytes);
-      await writeAtomically(blocksOutputPath, blocksBytes);
+      await writeAtomically(blocksOutputPath, canonicalBytes);
       await writeAtomically(
         artifactLockPath,
         Buffer.from(`${JSON.stringify(artifactLock, null, 2)}\n`),
@@ -410,7 +313,7 @@ export async function buildUrashimaDsl4({
         );
         await requireFresh(async () =>
           assertSameBytes(
-            blocksBytes,
+            canonicalBytes,
             await readFile(blocksOutputPath),
             `${config.blocksOutput} is stale; run pnpm update:urashima-dsl4.`,
           ),
@@ -421,7 +324,7 @@ export async function buildUrashimaDsl4({
       await writeAtomically(publishedOutputPath, canonicalBytes);
       await writeAtomically(
         path.join(path.dirname(publishedOutputPath), config.blocksOutput as string),
-        blocksBytes,
+        canonicalBytes,
       );
     }
     return {

@@ -1,0 +1,111 @@
+{
+  "formatVersion": 1,
+  "generator": "TurboWarp Plus editor workspace.cleanUp() and the App settings-hat placement",
+  "scripts": {
+    "embedded-yaml-document": {
+      "x": 828,
+      "y": 184
+    },
+    "embedded-yaml-document-10": {
+      "x": 1721,
+      "y": 6736
+    },
+    "embedded-yaml-document-11": {
+      "x": 3009,
+      "y": 64
+    },
+    "embedded-yaml-document-12": {
+      "x": 3009,
+      "y": 1176
+    },
+    "embedded-yaml-document-13": {
+      "x": 3009,
+      "y": 2488
+    },
+    "embedded-yaml-document-14": {
+      "x": 3009,
+      "y": 3296
+    },
+    "embedded-yaml-document-15": {
+      "x": 3009,
+      "y": 3848
+    },
+    "embedded-yaml-document-16": {
+      "x": 3009,
+      "y": 4992
+    },
+    "embedded-yaml-document-2": {
+      "x": 48,
+      "y": 2024
+    },
+    "embedded-yaml-document-3": {
+      "x": 828,
+      "y": 2520
+    },
+    "embedded-yaml-document-4": {
+      "x": 1721,
+      "y": 304
+    },
+    "embedded-yaml-document-5": {
+      "x": 1721,
+      "y": 728
+    },
+    "embedded-yaml-document-6": {
+      "x": 2501,
+      "y": 856
+    },
+    "embedded-yaml-document-7": {
+      "x": 1721,
+      "y": 2104
+    },
+    "embedded-yaml-document-8": {
+      "x": 1721,
+      "y": 4816
+    },
+    "embedded-yaml-document-9": {
+      "x": 1721,
+      "y": 5984
+    },
+    "embedded-yaml-root": {
+      "x": 48,
+      "y": 64
+    },
+    "graphYaml1_14_1": {
+      "x": 48,
+      "y": 184
+    },
+    "graphYaml2_0_1": {
+      "x": 48,
+      "y": 1504
+    },
+    "graphYaml3_1_1": {
+      "x": 48,
+      "y": 2520
+    },
+    "graphYaml4_2_1": {
+      "x": 1721,
+      "y": 64
+    },
+    "graphYaml5_3_1": {
+      "x": 1721,
+      "y": 432
+    },
+    "graphYaml6_4_1": {
+      "x": 1721,
+      "y": 856
+    },
+    "kamishibaiReturnToTitleHat": {
+      "x": 48,
+      "y": 2336
+    },
+    "titleFlag": {
+      "x": 48,
+      "y": 1320
+    },
+    "titleStageClick": {
+      "x": 48,
+      "y": 2152
+    }
+  },
+  "comments": {}
+}

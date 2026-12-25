@@ -1,0 +1,95 @@
+assets:
+  Urashima-walk-1:
+    kind: costume
+    target: Urashima
+    bitmapResolution: 1
+    name: Urashima-walk-1
+  Urashima-help-1:
+    kind: costume
+    target: Urashima
+    bitmapResolution: 1
+    name: Urashima-help-1
+  Urashima-dance-1:
+    kind: costume
+    target: Urashima
+    bitmapResolution: 1
+    name: Urashima-dance-1
+  Urashima-dance-2:
+    kind: costume
+    target: Urashima
+    bitmapResolution: 1
+    name: Urashima-dance-2
+  Urashima-ride-1:
+    kind: costume
+    target: Urashima
+    bitmapResolution: 1
+    name: Urashima-ride-1
+  Urashima-ride-2:
+    kind: costume
+    target: Urashima
+    bitmapResolution: 1
+    name: Urashima-ride-2
+  Urashima-box-1:
+    kind: costume
+    target: Urashima
+    bitmapResolution: 1
+    name: Urashima-box-1
+  Urashima-box-2:
+    kind: costume
+    target: Urashima
+    bitmapResolution: 1
+    name: Urashima-box-2
+  Urashima-surprised:
+    kind: costume
+    target: Urashima
+    bitmapResolution: 1
+    name: Urashima-surprised
+  Urashima-open-1:
+    kind: costume
+    target: Urashima
+    bitmapResolution: 1
+    name: Urashima-open-1
+  Urashima-open-2:
+    kind: costume
+    target: Urashima
+    bitmapResolution: 1
+    name: Urashima-open-2
+  Urashima-open-3:
+    kind: costume
+    target: Urashima
+    bitmapResolution: 1
+    name: Urashima-open-3
+  Urashima-old-1:
+    kind: costume
+    target: Urashima
+    bitmapResolution: 1
+    name: Urashima-old-1
+  Urashima-old-2:
+    kind: costume
+    target: Urashima
+    bitmapResolution: 1
+    name: Urashima-old-2
+  Turtle:
+    kind: costume
+    target: Turtle
+    bitmapResolution: 1
+    name: Turtle
+  Princess:
+    kind: costume
+    target: Princess
+    bitmapResolution: 1
+    name: Princess
+  Fish1:
+    kind: costume
+    target: Fish
+    bitmapResolution: 1
+    name: Fish1
+  Fish2:
+    kind: costume
+    target: Fish
+    bitmapResolution: 1
+    name: Fish2
+  TextPlaceholder:
+    kind: costume
+    target: Narration
+    name: TextPlaceholder

@@ -1,0 +1,29 @@
+assets:
+  Beach1:
+    kind: backdrop
+    bitmapResolution: 2
+    name: Beach1
+  Beach2:
+    kind: backdrop
+    bitmapResolution: 2
+    name: Beach2
+  Ocean:
+    kind: backdrop
+    bitmapResolution: 2
+    name: Ocean
+  Dragon Castle:
+    kind: backdrop
+    bitmapResolution: 2
+    name: Dragon Castle
+  Smoke:
+    kind: backdrop
+    bitmapResolution: 2
+    name: Smoke
+  End:
+    kind: backdrop
+    bitmapResolution: 2
+    name: End
+  Stars:
+    kind: backdrop
+    bitmapResolution: 2
+    name: Stars

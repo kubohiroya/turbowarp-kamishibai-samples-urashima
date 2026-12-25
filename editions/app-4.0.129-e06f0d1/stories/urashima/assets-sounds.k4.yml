@@ -1,0 +1,61 @@
+assets:
+  Guitar Chords2:
+    kind: sound
+    name: Guitar Chords2
+  Rip:
+    kind: sound
+    name: Rip
+  Squish Pop:
+    kind: sound
+    name: Squish Pop
+  Squeaky Toy:
+    kind: sound
+    name: Squeaky Toy
+  Jump:
+    kind: sound
+    name: Jump
+  Odesong:
+    kind: sound
+    name: Odesong
+  Splash:
+    kind: sound
+    name: Splash
+  Drum Funky:
+    kind: sound
+    name: Drum Funky
+  Medieval2:
+    kind: sound
+    name: Medieval2
+  Medieval1:
+    kind: sound
+    name: Medieval1
+  Lo Gliss Tabla:
+    kind: sound
+    name: Lo Gliss Tabla
+  Low Conga:
+    kind: sound
+    name: Low Conga
+  Lo Geh Tabla:
+    kind: sound
+    name: Lo Geh Tabla
+  Gong:
+    kind: sound
+    name: Gong
+  Crowd Gasp:
+    kind: sound
+    name: Crowd Gasp
+  Ocean Wave:
+    kind: sound
+    name: Ocean Wave
+  Xylo2:
+    kind: sound
+    name: Xylo2
+  Goal Cheer:
+    kind: sound
+    name: Goal Cheer
+  Clock Ticking:
+    kind: sound
+    name: Clock Ticking
+  Sewing Machine:
+    kind: sound
+    name: Sewing Machine

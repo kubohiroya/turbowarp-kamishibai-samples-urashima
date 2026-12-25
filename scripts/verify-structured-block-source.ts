@@ -145,6 +145,9 @@ export function verifyStructuredBlockSource(
   if (extensionInfo.some((entry) => entry.blocks?.some(({opcode}) => opcode === 'narration'))) {
     expectedArguments.set(runtimePrefix + 'narration', 'SPEC');
   }
+  if (extensionInfo.some((entry) => entry.blocks?.some(({opcode}) => opcode === 'localizedPoseGuide'))) {
+    expectedArguments.set(authoringPrefix + 'localizedPoseGuide', 'VALUE');
+  }
   if (narrativeEnabled) {
     expectedArguments.set(authoringPrefix + 'narrativeForEach', 'ITEMS');
     expectedArguments.set(authoringPrefix + 'narrativeLogicList', 'VALUES');

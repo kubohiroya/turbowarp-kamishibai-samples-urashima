@@ -20,7 +20,7 @@ bakeするときと同じ形のdata URLへ変換します。Packagerはネット
 上流の更新を取り込むときだけ、次を実行して複製と`lock.json`を更新し、artifact lockを再生成します。
 
 ```bash
-pnpm update:turbowarp-extensions
+pnpm exec kamishibai-work-tools extensions --update
 pnpm update:artifacts-lock
 ```
 

@@ -13,7 +13,7 @@ import {pathToFileURL} from 'node:url';
 
 import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
 
-import type {ScratchProject} from './scratch.ts';
+import type {ScratchProject} from '@kubohiroya/turbowarp-kamishibai-work-tools/scratch-project';
 
 const runtimeId = 'kubohiroyakamishibai4';
 const runtimePrefix = 'kubohiroyakamishibai4_kubohiroyakamishibairuntime4__';

@@ -4,7 +4,7 @@ import path from 'node:path';
 import {strFromU8, unzipSync} from 'fflate';
 import {parse} from 'yaml';
 
-import type {Dsl4InputsLock, Dsl4PoseModelRecord, Dsl4Story} from './dsl4.ts';
+import type {Dsl4InputsLock, Dsl4PoseModelRecord, Dsl4Story} from '@kubohiroya/turbowarp-kamishibai-work-tools/dsl4-story';
 import {assertArtifact} from '@kubohiroya/turbowarp-kamishibai-work-tools/latest-pages';
 import {urashima4Directory} from './urashima-packages.ts';
 

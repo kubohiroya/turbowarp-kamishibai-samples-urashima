@@ -199,8 +199,8 @@ importers:
         specifier: ^0.4.1
         version: 0.4.1
       '@kubohiroya/turbowarp-kamishibai-work-tools':
-        specifier: 0.3.0
-        version: 0.3.0(@turbowarp/packager@3.13.0)(fflate@0.8.3)
+        specifier: 0.4.0
+        version: 0.4.0(@kubohiroya/turbowarp-sb3-save-format@0.8.6)(@turbowarp/packager@3.13.0)(fflate@0.8.3)(playwright@1.65.1)
       '@kubohiroya/turbowarp-sb3-save-format':
         specifier: 0.8.6
         version: 0.8.6
@@ -313,13 +313,20 @@ packages:
     resolution: {integrity: sha512-kWHx9cN5HMiwkcpGTiCdCrFiEej1bBsTqdWtKRn5ZIbr23QuqzppgPgxjbuYZ3K+rvd5LzoGURBeNMNxq9icXw==}
     engines: {node: ^22.18.0 || >=24}
 
-  '@kubohiroya/turbowarp-kamishibai-work-tools@0.3.0':
-    resolution: {integrity: sha512-azzWEYZxN4WTyx9vyOXs+CcxTXGosxI0f+Wn9rdyIm5JX/x4WUzq2pvXOWp0+JL7QBaTjDOPK4Yw/TuJTHfXiA==}
+  '@kubohiroya/turbowarp-kamishibai-work-tools@0.4.0':
+    resolution: {integrity: sha512-nwoIy52V6XVRZzhvcV5RE9nsJffOTHwtiJj1pYEgtW6BpQTf/v5YpDpYBgu4qogeOv01MM1MzMs0CSfKK0YtRw==}
     engines: {node: '>=24'}
     hasBin: true
     peerDependencies:
+      '@kubohiroya/turbowarp-sb3-save-format': 0.8.6
       '@turbowarp/packager': 3.13.0
       fflate: ^0.8.3
+      playwright: ^1.65.1
+    peerDependenciesMeta:
+      '@kubohiroya/turbowarp-sb3-save-format':
+        optional: true
+      playwright:
+        optional: true
 
   '@kubohiroya/turbowarp-plus-editor-test@0.6.4':
     resolution: {integrity: sha512-i6rkgbIcYG1s0sktgPoD7fBZHZivQcSvG0+p13hmrqsnC+qNAkSo/0gnBvknBymboHZRJRTP4YpygOPq4ngEHw==}
@@ -1202,10 +1209,13 @@ snapshots:
 
   '@kubohiroya/turbowarp-kamishibai-site-navigation@0.4.1': {}
 
-  '@kubohiroya/turbowarp-kamishibai-work-tools@0.3.0(@turbowarp/packager@3.13.0)(fflate@0.8.3)':
+  '@kubohiroya/turbowarp-kamishibai-work-tools@0.4.0(@kubohiroya/turbowarp-sb3-save-format@0.8.6)(@turbowarp/packager@3.13.0)(fflate@0.8.3)(playwright@1.65.1)':
     dependencies:
       '@turbowarp/packager': 3.13.0
       fflate: 0.8.3
+    optionalDependencies:
+      '@kubohiroya/turbowarp-sb3-save-format': 0.8.6
+      playwright: 1.65.1
 
   '@kubohiroya/turbowarp-plus-editor-test@0.6.4': {}
 

@@ -6,10 +6,10 @@ import {parse} from 'yaml';
 
 import sampleConfig from '../packages/turbowarp-kamishibai-samples-urashima-4/sample.config.json' with {type: 'json'};
 
-import {readBlockProjectExtensions} from './block-project-extensions.ts';
+import {readBlockProjectExtensions} from '@kubohiroya/turbowarp-kamishibai-work-tools/block-project-extensions';
 import {assertEmbeddedYamlBlockSource} from './block-view.ts';
-import type {Dsl4Story} from './dsl4.ts';
-import type {ScratchBlock, ScratchProject} from './scratch.ts';
+import type {Dsl4Story} from '@kubohiroya/turbowarp-kamishibai-work-tools/dsl4-story';
+import type {ScratchBlock, ScratchProject} from '@kubohiroya/turbowarp-kamishibai-work-tools/scratch-project';
 
 const buildConfig = sampleConfig.dsl4;
 const baseDefinitionOpcodes = [

@@ -12,7 +12,7 @@ import type {
   Dsl4InputsLock,
   Dsl4PoseModelRecord,
   MaterializedInput,
-} from './dsl4.ts';
+} from '@kubohiroya/turbowarp-kamishibai-work-tools/dsl4-story';
 
 export type FetchLike = (input: URL | string, init?: RequestInit) => Promise<Response>;
 

@@ -10,5 +10,5 @@ minimumReleaseAgeExclude:
   - "@kubohiroya/turbowarp-extension-loader@0.12.0"
   - "@kubohiroya/turbowarp-sb3-save-format@0.4.0"
   - "@kubohiroya/turbowarp-bubble@0.21.0"
-  - "@kubohiroya/turbowarp-kamishibai-work-tools@0.1.0 || 0.3.0"
+  - "@kubohiroya/turbowarp-kamishibai-work-tools@0.1.0 || 0.3.0 || 0.4.0"
   - vite@8.4.0

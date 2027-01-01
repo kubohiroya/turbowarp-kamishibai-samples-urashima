@@ -14,15 +14,17 @@ import {strFromU8, unzipSync} from 'fflate';
 import {appBasePath} from './app-dependency.ts';
 import {readDsl4StoryConfig} from '@kubohiroya/turbowarp-kamishibai-work-tools/story-config';
 import {assertStoryRoundTrip, showStoryAsBlocks} from './block-view.ts';
-import {resolveBlockAuthoringBuilder} from './block-authoring-builder.ts';
-import type {Dsl4ArtifactLock, Dsl4PoseModelRecord, Dsl4Story} from './dsl4.ts';
-import type {ScratchProject} from './scratch.ts';
+import {appCheckoutDirectory, resolveAppCheckout} from '@kubohiroya/turbowarp-kamishibai-work-tools/app-checkout';
+import type {Dsl4ArtifactLock, Dsl4PoseModelRecord, Dsl4Story} from '@kubohiroya/turbowarp-kamishibai-work-tools/dsl4-story';
+import type {ScratchProject} from '@kubohiroya/turbowarp-kamishibai-work-tools/scratch-project';
 import {verifyStructuredBlockSource} from './verify-structured-block-source.ts';
 import type {Dsl4Limits} from '@kubohiroya/turbowarp-kamishibai-work-tools/story-config';
 import {assertPoseSources, readStoryAssets} from './pose-models.ts';
 import {ensureUrashimaDsl4Inputs} from './update-urashima-dsl4-inputs.ts';
 import {assertSameBytes} from '@kubohiroya/turbowarp-kamishibai-work-tools/same-bytes';
-import {layOutStageScripts, stageLayoutPath} from './stage-layout.ts';
+import {arrangeSb3} from './arrange-sb3.ts';
+import {placeSettingsHats} from './settings-hat-layout.ts';
+import {layOutStageScripts, stageLayoutPath} from '@kubohiroya/turbowarp-kamishibai-work-tools/stage-layout';
 import {requireFresh} from '@kubohiroya/turbowarp-kamishibai-work-tools/artifact-freshness';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
@@ -173,7 +175,7 @@ export async function buildUrashimaDsl4({
   writeLock = false,
 }: BuildUrashimaDsl4Options = {}): Promise<BuildUrashimaDsl4Result> {
   const config = await readDsl4StoryConfig(storyDirectory);
-  const blockAuthoring = await resolveBlockAuthoringBuilder();
+  const blockAuthoring = resolveAppCheckout(appCheckoutDirectory(projectRoot), {...config.blockAuthoring, runtime: config.runtime});
   assert.equal(config.formatVersion, 1);
   const {lock} = await ensureUrashimaDsl4Inputs();
 
@@ -246,7 +248,7 @@ export async function buildUrashimaDsl4({
     await writeFile(blocksPath, await showStoryAsBlocks(await readFile(builtPath), kamishibaiRoot));
     const canonicalBytes = await layOutStageScripts(
       await canonicalizeSb3(blocksPath, path.join(temporaryDirectory, 'final-source')),
-      {layoutPath: stageLayoutPath(storyDirectory, config.output), writeLock},
+      {layoutPath: stageLayoutPath(storyDirectory, config.output), writeLock, arrange: arrangeSb3, placeScripts: placeSettingsHats},
     );
     const project = inspectProject(canonicalBytes);
     await assertStoryRoundTrip(canonicalBytes, storyDirectory, kamishibaiRoot);

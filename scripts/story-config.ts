@@ -11,7 +11,7 @@ import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 
 import {appRuntimeIdentity, readAppRelease} from './app-dependency.ts';
-import type {WorkEntry} from './works-catalog.ts';
+import type {WorkEntry} from '@kubohiroya/turbowarp-kamishibai-work-tools/works-catalog';
 
 export interface JsonRecord {
   [key: string]: unknown;

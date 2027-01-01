@@ -5,6 +5,10 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {createRequire} from 'node:module';
 
+import {
+  bakeVendoredExtensionUrls,
+  readVendoredExtensionsLock,
+} from '@kubohiroya/turbowarp-kamishibai-work-tools/turbowarp-extensions';
 import {strFromU8, unzipSync} from 'fflate';
 
 import {
@@ -13,7 +17,6 @@ import {
 } from './patch-packager-scratch-render.ts';
 import {bindSvgRenderCacheToHtml} from '../packages/turbowarp-svg-render-cache/src/packaged-html.mjs';
 import type {OnlineDependency, RuntimeCapability, WebConfig} from './story-config.ts';
-import {bakeVendoredExtensionUrls, readVendoredExtensionsLock} from './turbowarp-extensions.ts';
 
 /** @turbowarp/packager は型定義を同梱しないため、使う API 面だけをここで宣言する。 */
 interface PackagerOptions {
@@ -44,6 +47,10 @@ interface PackagerModule {
   loadProject(input: Uint8Array): Promise<unknown>;
 }
 
+const vendoredExtensionsDirectory = path.resolve(
+  import.meta.dirname,
+  '../resources/turbowarp-extensions',
+);
 const require = createRequire(import.meta.url);
 const Packager = require('@turbowarp/packager') as PackagerModule;
 const installedPackager = require('@turbowarp/packager/package.json') as {version: string};
@@ -426,9 +433,13 @@ export async function buildPackagedWeb({
   const extensions = projectExtensions(input);
   // http(s) の拡張機能は固定した複製から bake し、Packager にネットワーク取得をさせない。
   const vendoredLock = extensions.records.some(({source}) => source === 'packager-baked-url')
-    ? await readVendoredExtensionsLock()
+    ? await readVendoredExtensionsLock(vendoredExtensionsDirectory)
     : undefined;
-  const bakedUrls = await bakeVendoredExtensionUrls(extensions.urls, vendoredLock);
+  const bakedUrls = await bakeVendoredExtensionUrls(
+    vendoredExtensionsDirectory,
+    extensions.urls,
+    vendoredLock,
+  );
   const extensionRecords = extensions.records.map((record) => {
     if (record.source !== 'packager-baked-url') return record;
     const entry = vendoredLock?.extensions.find(({url}) => url === record.url);

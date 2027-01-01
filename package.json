@@ -12,15 +12,21 @@
   },
   "license": "MPL-2.0",
   "packageManager": "pnpm@12.31.0",
+  "kamishibaiWork": {
+    "repository": "kubohiroya/turbowarp-kamishibai-samples-urashima",
+    "acceptedSb3Repositories": [
+      "kubohiroya/turbowarp-kamishibai-samples"
+    ]
+  },
   "scripts": {
     "build": "node scripts/build-work-pages.ts",
-    "fetch:inputs": "node scripts/sb3-assets.ts fetch",
+    "fetch:inputs": "kamishibai-work-tools sb3-assets fetch",
     "update:artifacts-lock": "node scripts/build-urashima-workspace.ts 3 --write-lock",
     "update:urashima-dsl4": "node scripts/build-urashima-workspace.ts 4 --write-lock",
-    "sb3:status": "node scripts/sb3-assets.ts status",
-    "sb3:publish": "node scripts/sb3-assets.ts publish",
-    "previous-pages:status": "node scripts/previous-pages.ts status",
-    "previous-pages:publish": "node scripts/previous-pages.ts publish"
+    "sb3:status": "kamishibai-work-tools sb3-assets status",
+    "sb3:publish": "kamishibai-work-tools sb3-assets publish",
+    "previous-pages:status": "kamishibai-work-tools previous-pages status",
+    "previous-pages:publish": "kamishibai-work-tools previous-pages publish"
   },
   "engines": {
     "node": ">=24"
@@ -32,7 +38,7 @@
   "devDependencies": {
     "@kubohiroya/turbowarp-kamishibai-site-navigation": "^0.4.1",
     "@kubohiroya/sb3-toolchain": "^0.35.3",
-    "@kubohiroya/turbowarp-kamishibai-work-tools": "0.1.0",
+    "@kubohiroya/turbowarp-kamishibai-work-tools": "0.3.0",
     "@kubohiroya/turbowarp-sb3-save-format": "0.8.6",
     "@turbowarp/packager": "3.13.0",
     "@types/node": "26.6.11",

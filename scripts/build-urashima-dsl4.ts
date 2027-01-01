@@ -12,18 +12,18 @@ import {createDeterministicSb3, importSb3} from '@kubohiroya/sb3-toolchain';
 import {strFromU8, unzipSync} from 'fflate';
 
 import {appBasePath} from './app-dependency.ts';
-import {readDsl4StoryConfig} from './story-config.ts';
+import {readDsl4StoryConfig} from '@kubohiroya/turbowarp-kamishibai-work-tools/story-config';
 import {assertStoryRoundTrip, showStoryAsBlocks} from './block-view.ts';
 import {resolveBlockAuthoringBuilder} from './block-authoring-builder.ts';
 import type {Dsl4ArtifactLock, Dsl4PoseModelRecord, Dsl4Story} from './dsl4.ts';
 import type {ScratchProject} from './scratch.ts';
 import {verifyStructuredBlockSource} from './verify-structured-block-source.ts';
-import type {Dsl4Limits} from './story-config.ts';
+import type {Dsl4Limits} from '@kubohiroya/turbowarp-kamishibai-work-tools/story-config';
 import {assertPoseSources, readStoryAssets} from './pose-models.ts';
 import {ensureUrashimaDsl4Inputs} from './update-urashima-dsl4-inputs.ts';
-import {assertSameBytes} from './same-bytes.ts';
+import {assertSameBytes} from '@kubohiroya/turbowarp-kamishibai-work-tools/same-bytes';
 import {layOutStageScripts, stageLayoutPath} from './stage-layout.ts';
-import {requireFresh} from './artifact-freshness.ts';
+import {requireFresh} from '@kubohiroya/turbowarp-kamishibai-work-tools/artifact-freshness';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const storyDirectory = urashima4Directory;

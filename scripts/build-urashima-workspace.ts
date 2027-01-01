@@ -2,14 +2,14 @@ import assert from 'node:assert/strict';
 import {readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
-import {projectRoot} from './app-dependency.ts';
-import {requireFresh} from './artifact-freshness.ts';
-import {buildPackagedWeb} from './build-packaged-web.ts';
+import {projectRoot, vendoredExtensionsDirectory} from './app-dependency.ts';
+import {requireFresh} from '@kubohiroya/turbowarp-kamishibai-work-tools/artifact-freshness';
+import {buildPackagedWeb} from '@kubohiroya/turbowarp-kamishibai-work-tools/build-packaged-web';
 import {buildUrashima} from './build-urashima.ts';
 import {buildUrashimaDsl4} from './build-urashima-dsl4.ts';
-import {readDsl4StoryConfig} from './story-config.ts';
+import {readDsl4StoryConfig} from '@kubohiroya/turbowarp-kamishibai-work-tools/story-config';
 import {urashima3Directory, urashima4Directory} from './urashima-packages.ts';
-import type {ArtifactsLock} from './story-config.ts';
+import type {ArtifactsLock} from '@kubohiroya/turbowarp-kamishibai-work-tools/story-config';
 
 const [edition, ...options] = process.argv.slice(2);
 // --write-lock regenerates the edition's artifacts and locks instead of comparing them:
@@ -27,6 +27,7 @@ if (edition === '3' && writeLock) {
   });
   const player = results.player!;
   const web = await buildPackagedWeb({
+    vendoredExtensionsDirectory,
     inputSb3Path: player.outputPaths[player.manifest.outputs.sb3.filename]!,
     outputSampleDirectory,
     rawWebConfig: config.web,
@@ -60,6 +61,7 @@ if (edition === '3' && writeLock) {
   const player = results.player!;
   assert(artifactsLock?.web);
   await buildPackagedWeb({
+    vendoredExtensionsDirectory,
     inputSb3Path: player.outputPaths[player.manifest.outputs.sb3.filename]!,
     outputSampleDirectory,
     rawWebConfig: config.web,
@@ -73,6 +75,7 @@ if (edition === '3' && writeLock) {
     writeLock,
   });
   const web = await buildPackagedWeb({
+    vendoredExtensionsDirectory,
     inputSb3Path: outputPath,
     outputSampleDirectory,
     rawWebConfig: config.web,

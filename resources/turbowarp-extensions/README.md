@@ -11,7 +11,7 @@ URLから取得してHTMLへ埋め込みます。取得先は版を固定でき�
 変わり、artifact lockと一致しなくなります。また、取得に失敗した拡張機能はURLのまま残り、実行時に
 ネットワークから読み込むHTMLが警告だけで生成されます。
 
-`scripts/build-packaged-web.ts`は、Packagerへ渡す前にここの複製を`lock.json`のSHA-256で確かめ、Packagerが
+共通パッケージの`buildPackagedWeb`は、Packagerへ渡す前にここの複製を`lock.json`のSHA-256で確かめ、Packagerが
 bakeするときと同じ形のdata URLへ変換します。Packagerはネットワークから拡張機能を取得しません。
 `lock.json`にない拡張機能や、内容が一致しない拡張機能はbuildを止めます。
 

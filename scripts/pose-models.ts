@@ -5,7 +5,7 @@ import {strFromU8, unzipSync} from 'fflate';
 import {parse} from 'yaml';
 
 import type {Dsl4InputsLock, Dsl4PoseModelRecord, Dsl4Story} from './dsl4.ts';
-import {assertArtifact} from './latest-pages.ts';
+import {assertArtifact} from '@kubohiroya/turbowarp-kamishibai-work-tools/latest-pages';
 import {urashima4Directory} from './urashima-packages.ts';
 
 const latest = 'https://kubohiroya.github.io/turbowarp-kamishibai-samples-urashima/latest/';

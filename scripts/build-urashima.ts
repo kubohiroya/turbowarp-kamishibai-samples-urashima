@@ -13,7 +13,7 @@ import type {
   ProfileLock,
   StoryConfig,
   StoryProfileConfig,
-} from './story-config.ts';
+} from '@kubohiroya/turbowarp-kamishibai-work-tools/story-config';
 
 import {arrangeSb3Bundle} from './arrange-sb3.ts';
 

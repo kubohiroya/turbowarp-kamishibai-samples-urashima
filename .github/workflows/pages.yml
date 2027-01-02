@@ -16,6 +16,8 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-24.04
+    outputs:
+      sb3: ${{ steps.prepare.outputs.sb3 }}
     env:
       TZ: Asia/Tokyo
       TURBOWARP_KAMISHIBAI_APP_ROOT: ${{ github.workspace }}/.tmp/app
@@ -34,12 +36,20 @@ jobs:
           path: .tmp/app
       - uses: pnpm/action-setup@v6
       - run: pnpm install --frozen-lockfile
-      - run: node --test scripts/work-pages.test.ts scripts/pose-models.test.ts
+      - run: node --test scripts/work-pages.test.ts scripts/pose-models.test.ts scripts/release-files.test.ts
+      - name: Check the archives to be released
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: pnpm exec kamishibai-work-tools previous-pages check
       - working-directory: .tmp/app
         run: |
           pnpm install --frozen-lockfile
           pnpm run build:lib
-      - run: pnpm run fetch:inputs
+      - name: Fetch the published SB3 files and build the others
+        id: prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/release-files.ts prepare
       - run: pnpm build
       - run: node --test scripts/block-view.test.ts
       - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -47,9 +57,27 @@ jobs:
         with:
           path: dist/pages
 
-  deploy:
+      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && steps.prepare.outputs.sb3 == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: sb3
+          path: stories/urashima/*.sb3
+          if-no-files-found: error
+          retention-days: 1
+
+  # The pages link to these files, so they must exist before the pages are published.
+  release:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: verify
+    permissions:
+      contents: write
+    uses: ./.github/workflows/release.yml
+    with:
+      sb3: ${{ needs.verify.outputs.sb3 }}
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [verify, release]
     runs-on: ubuntu-24.04
     permissions:
       pages: write

@@ -23,6 +23,7 @@
     "fetch:inputs": "kamishibai-work-tools sb3-assets fetch",
     "update:artifacts-lock": "node scripts/build-urashima-workspace.ts 3 --write-lock",
     "update:urashima-dsl4": "node scripts/build-urashima-workspace.ts 4 --write-lock",
+    "release:record": "node scripts/release-files.ts record",
     "sb3:status": "kamishibai-work-tools sb3-assets status",
     "sb3:publish": "kamishibai-work-tools sb3-assets publish",
     "previous-pages:status": "kamishibai-work-tools previous-pages status",

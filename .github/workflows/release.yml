@@ -1,0 +1,40 @@
+name: Publish the recorded files as Releases
+
+# sb3-assets.json and site/previous-pages.json record files before they are published. pages.yml
+# calls this on main, after it has verified the files and before it publishes the pages that link
+# to them. A file that does not match its record stops the run, and a published file is never replaced.
+on:
+  workflow_call:
+    inputs:
+      sb3:
+        description: Whether the caller uploaded SB3 files that have no Release yet.
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      TZ: Asia/Tokyo
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - uses: pnpm/action-setup@v6
+      - run: pnpm install --frozen-lockfile
+      - if: inputs.sb3 == 'true'
+        uses: actions/download-artifact@v7
+        with:
+          name: sb3
+          path: stories/urashima
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/release-files.ts publish
+          pnpm exec kamishibai-work-tools previous-pages release

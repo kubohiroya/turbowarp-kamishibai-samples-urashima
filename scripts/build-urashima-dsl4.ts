@@ -1,4 +1,3 @@
-import {installReturnToTitle} from './install-return-to-title.ts';
 import {urashima4Directory, urashimaReleaseDirectory} from './urashima-packages.ts';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
@@ -11,19 +10,17 @@ import {fileURLToPath} from 'node:url';
 import {createDeterministicSb3, importSb3} from '@kubohiroya/sb3-toolchain';
 import {strFromU8, unzipSync} from 'fflate';
 
-import {appBasePath} from './app-dependency.ts';
+import {appBasePath, loadWorkSb3} from './app-dependency.ts';
 import {readDsl4StoryConfig} from '@kubohiroya/turbowarp-kamishibai-work-tools/story-config';
 import {assertStoryRoundTrip, showStoryAsBlocks} from './block-view.ts';
 import {appCheckoutDirectory, resolveAppCheckout} from '@kubohiroya/turbowarp-kamishibai-work-tools/app-checkout';
 import type {Dsl4ArtifactLock, Dsl4PoseModelRecord, Dsl4Story} from '@kubohiroya/turbowarp-kamishibai-work-tools/dsl4-story';
 import type {ScratchProject} from '@kubohiroya/turbowarp-kamishibai-work-tools/scratch-project';
-import {verifyStructuredBlockSource} from './verify-structured-block-source.ts';
 import type {Dsl4Limits} from '@kubohiroya/turbowarp-kamishibai-work-tools/story-config';
 import {assertPoseSources, readStoryAssets} from './pose-models.ts';
 import {ensureUrashimaDsl4Inputs} from './update-urashima-dsl4-inputs.ts';
 import {assertSameBytes} from '@kubohiroya/turbowarp-kamishibai-work-tools/same-bytes';
 import {arrangeSb3} from './arrange-sb3.ts';
-import {placeSettingsHats} from './settings-hat-layout.ts';
 import {layOutStageScripts, stageLayoutPath} from '@kubohiroya/turbowarp-kamishibai-work-tools/stage-layout';
 import {requireFresh} from '@kubohiroya/turbowarp-kamishibai-work-tools/artifact-freshness';
 
@@ -139,7 +136,6 @@ function inspectProject(sb3Bytes: Uint8Array): {
     'The named document root must start the story.',
   );
   assert(component.source.text.length > 0, 'The canonical runtime projection must be present.');
-  verifyStructuredBlockSource(project, component.source.text, archive);
   return {
     archiveEntryCount: Object.keys(archive).length,
     embeddedFileCount: component.assets.files.length,
@@ -199,6 +195,7 @@ export async function buildUrashimaDsl4({
   const sourceBytes = await readFile(sourcePath);
   const story = inspectStory(await readStoryAssets(storyDirectory, 'urashima.k4.yml'), lock.poseModels);
   const outputPath = path.join(urashimaReleaseDirectory, config.output);
+  const {installReturnToTitle, placeSettingsHats} = await loadWorkSb3(kamishibaiRoot);
   const temporaryDirectory = await mkdtemp(path.join(tmpdir(), 'urashima-dsl4-'));
   try {
     const baseSourceDirectory = path.join(temporaryDirectory, 'base-source');

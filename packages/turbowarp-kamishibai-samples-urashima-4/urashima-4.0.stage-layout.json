@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "generator": "TurboWarp Plus editor workspace.cleanUp() and the App settings-hat placement",
+  "generator": "TurboWarp Plus editor workspace.cleanUp(), scripts beside their settings",
   "scripts": {
     "embedded-yaml-document": {
       "x": 828,
@@ -8,7 +8,7 @@
     },
     "embedded-yaml-document-10": {
       "x": 1721,
-      "y": 6736
+      "y": 9056
     },
     "embedded-yaml-document-11": {
       "x": 2992,
@@ -16,23 +16,23 @@
     },
     "embedded-yaml-document-12": {
       "x": 2992,
-      "y": 1176
+      "y": 1576
     },
     "embedded-yaml-document-13": {
       "x": 2992,
-      "y": 2488
+      "y": 4568
     },
     "embedded-yaml-document-14": {
       "x": 2992,
-      "y": 3296
+      "y": 5616
     },
     "embedded-yaml-document-15": {
       "x": 2992,
-      "y": 3848
+      "y": 6168
     },
     "embedded-yaml-document-16": {
       "x": 2992,
-      "y": 4992
+      "y": 7552
     },
     "embedded-yaml-document-2": {
       "x": 48,
@@ -60,11 +60,11 @@
     },
     "embedded-yaml-document-8": {
       "x": 1721,
-      "y": 4816
+      "y": 6176
     },
     "embedded-yaml-document-9": {
       "x": 1721,
-      "y": 5984
+      "y": 8064
     },
     "embedded-yaml-root": {
       "x": 48,

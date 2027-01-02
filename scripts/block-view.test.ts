@@ -47,5 +47,5 @@ test('a document left in the YAML display is rejected', async () => {
   const mixed = changed((project) => {
     Object.values<any>(componentOf(project).editorViews.views)[0].activeKind = 'source';
   });
-  await assert.rejects(assertStoryRoundTrip(mixed, urashima4Directory, appRoot), /shown as blocks/u);
+  await assert.rejects(assertStoryRoundTrip(mixed, urashima4Directory, appRoot), /open as blocks/u);
 });

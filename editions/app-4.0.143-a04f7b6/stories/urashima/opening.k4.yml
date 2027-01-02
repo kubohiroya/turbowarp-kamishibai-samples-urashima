@@ -1,0 +1,26 @@
+scenes:
+  opening:
+    - transition:
+        effect: fadeOut
+        seconds: 1
+    - stage: Stars
+    - transition:
+        effect: fadeUp
+        seconds: 1
+    - narration:
+        text: むかし
+        styles: [OpeningNarration]
+        seconds: 2
+        waitFor: advance
+    - narration:
+        text: むかし　むかし、
+        styles: [OpeningNarration]
+        seconds: 2
+        waitFor: advance
+    - narration:
+        text: |-
+          むかし　むかし、
+          あるところに...
+        styles: [OpeningNarration]
+        seconds: 2
+        waitFor: advance
